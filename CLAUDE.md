@@ -1,4 +1,4 @@
-CAN Bus Analyzer
+Fieldbus Analyzer
 
 A small analysis tool for CANopen networks. The user lists the messages on one CAN bus (or imports them from a CODESYS CANopen Manager export) and the tool shows bus load, where the CAN IDs sit across the default CANopen ranges, and the worst-case delay of every frame.
 
@@ -103,6 +103,21 @@ Importing the same bus again (same ObjectId) updates the network. Names are kept
 An export of a single slave has no manager, baud rate or real SYNC cycle. A CommCyclePeriod with download="false" is not sent to the device.
 InhibitTime is the raw value in steps of 100 microseconds, confirmed by the user: 100 on node 88 is 10 ms.
 Importing a node whose node ID is already in use adds it anyway and flags both, because a duplicate is what the user wants to find.
+
+Ribbon (src/config/ribbon.ts), Home: Protocol (CAN or Modbus, shown as their logos without a label) comes first, and the next two sections, what can be added, follow from it. Then Project, with what both have in common: CODESYS import (with the cubes of the CODESYS logo as its icon), Delete, Undo, Redo. The protocol follows the selected network, and choosing one goes back to what was last selected there. Keep the labels short: with the Timeline section open, all of it must fit in a 1200 px window without wrapping.
+
+Modbus TCP
+
+A project holds CAN networks and Modbus networks (src/model/modbus.ts): network (the Ethernet adapter) > server (a "ModbusTCP Slave Device" in CODESYS, where the controller is the server) > area (holding or input registers) > register. The app was called CAN Bus Analyzer before this.
+The main panel has one tab for Modbus, Registers. Bus load means little on Ethernet, so it is not shown. How often the client polls is in no export, so the user enters it.
+What comes from CODESYS is read-only, except the names of the network and server. Networks, slaves, tables and registers can also be added by hand, and then everything can be edited. An import keeps slaves added by hand. Areas are in the Explorer, registers only in the table and in Find.
+Two exports are needed, in any order when picked together. The device export (data/export/Modbus export.xml): the adapter offers "Common.Ethernet" (parameter 0 is the IP address), the slave has device type 115, with parameter 3 and 4 the number of holding and input registers, 6 the port, 20 the start addresses, and 1000 and 2000 the two tables with the variable in <Mapping>. The program export (data/export/Project export.xml): data types and global variables.
+The registers are mapped to a plain array of words. Its meaning is in the struct beside it, found by name: LaptopRaw goes with Laptop. src/model/program.ts works out the position of each member, with pack_mode, strings (length + 1 bytes), nested structs and arrays.
+Comments in the structs start with the word position. A position that differs from the calculated one is flagged, and so is a struct that isn't the size of its table, because the user's TransferRegisters function then copies nothing.
+A 32-bit or 64-bit value has its lowest word first, because it is copied from the memory of a little-endian controller. This is an assumption about the controller.
+Limits per request, from the MODBUS Application Protocol V1.1b3: 125 registers to read, 123 to write.
+Not done: Modbus masters and their slaves (the export has a master without slaves), Modbus RTU, coils and discrete inputs, and scaling and units.
+The user's laptop polls every 20 ms, and the PLC task that handles it runs every 20 ms. Both are entered on the slave and give the worst data age (their sum).
 
 Still open
 How J1939 messages (PGNs) are modelled, and where their period comes from.

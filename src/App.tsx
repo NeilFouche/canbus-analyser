@@ -5,21 +5,26 @@ import { ContentsPanel } from "./components/contents-panel";
 import { Explorer } from "./components/explorer";
 import { MainPanel, type TabKey } from "./components/main-panel";
 import { MenuBar } from "./components/menu-bar";
+import { ModbusProperties } from "./components/modbus-properties";
 import { PropertiesPanel } from "./components/properties-panel";
 import { Ribbon } from "./components/ribbon";
 import { SidePanel } from "./components/side-panel";
 import { SPANS_MS } from "./components/timeline-panel";
-import { getRibbonSections, type Blocked, type MenuKey } from "./config/ribbon";
+import { getRibbonSections, type Blocked, type MenuKey, type ProtocolKey } from "./config/ribbon";
 import { useProject } from "./hooks/use-project";
 import { useSidePanels } from "./hooks/use-side-panels";
 import { useTheme } from "./hooks/use-theme";
 import { findDevice } from "./libs/device-library";
 import { pickFiles } from "./libs/pick-file";
 import { analyse } from "./model/analysis";
-import { addCodesysNetwork, addCodesysNode, readCodesys } from "./model/codesys";
+import { addCodesysNetwork, addCodesysNode, readCodesys, type CodesysExport } from "./model/codesys";
 import { applyEds, decodeEds, parseEds, type EdsDevice } from "./model/eds";
+import * as modbusModel from "./model/modbus";
+import { addCodesysModbus, addProgram, isModbus, locateModbus } from "./model/modbus";
 import * as model from "./model/network";
 import type { Hit } from "./model/search";
+
+const NO_NETWORK = "Add or select a network first";
 
 export default function App() {
   const [menu, setMenu] = useState<MenuKey>("home");
@@ -40,6 +45,12 @@ export default function App() {
   // an object selected, the next object is added to the same node.
   const selected = model.locate(networks, selectedId);
   const network = selected?.network ?? null;
+  const modbus = locateModbus(networks, selectedId);
+  // Follows the selection. The choice itself only counts while there is none.
+  const [chosenProtocol, setChosenProtocol] = useState<ProtocolKey>("can");
+  const protocol = modbus ? "modbus" : network ? "can" : chosenProtocol;
+  const lastSelected = useRef<Record<ProtocolKey, string | null>>({ can: null, modbus: null });
+  if (selectedId) lastSelected.current[protocol] = selectedId;
   const analysis = useMemo(() => network && analyse(network), [network]);
   const manager = !selected || selected.type === "network" ? (network?.managers[0] ?? null) : selected.manager;
   const owner =
@@ -50,6 +61,56 @@ export default function App() {
         : selected?.type === "manager" && selected.manager.protocol === "canopen"
           ? selected.manager
           : null;
+
+  /** Goes back to what was selected with this protocol, or to its first network. */
+  function setProtocol(next: ProtocolKey) {
+    if (next === protocol) return;
+    setChosenProtocol(next);
+    setFound(null);
+    const last = lastSelected.current[next];
+    const exists = next === "can" ? model.locate(networks, last) : locateModbus(networks, last);
+    const first = networks.find((item) => isModbus(item) === (next === "modbus"));
+    project.select(exists ? last : (first?.id ?? null));
+  }
+
+  function addModbusNetwork() {
+    const added = modbusModel.createModbusNetwork(networks);
+    change([...networks, added], added.id);
+  }
+
+  // As for CAN, new items go into the selected item or the closest one above it.
+  const server = modbus ? ("server" in modbus ? modbus.server : (modbus.network.servers[0] ?? null)) : null;
+  const area = modbus && "area" in modbus ? modbus.area : null;
+
+  function addServer() {
+    if (!modbus) return;
+    const added = modbusModel.createServer();
+    change(model.replaceItem(networks, { ...modbus.network, servers: [...modbus.network.servers, added] }), added.id);
+  }
+
+  function addArea(table: modbusModel.RegisterTable) {
+    const added = server && modbusModel.createArea(server, table);
+    if (added) change(model.replaceItem(networks, { ...server, areas: [...server.areas, added] }), added.id);
+  }
+
+  function addRegister() {
+    const added = area && modbusModel.createRegister(area);
+    if (added) change(model.replaceItem(networks, { ...area, registers: [...area.registers, added] }), added.id);
+  }
+
+  function areaBlocked(table: modbusModel.RegisterTable): Blocked {
+    if (!modbus) return NO_NETWORK;
+    if (!server) return "Add a slave to this network first";
+    if (server.objectId) return "The tables of this slave follow from CODESYS";
+    return modbusModel.createArea(server, table) ? null : "This slave already has this table";
+  }
+
+  function registerBlocked(): Blocked {
+    if (!modbus) return NO_NETWORK;
+    if (!area) return "Select a register table first";
+    if (area.layout) return "These registers follow from the program";
+    return modbusModel.createRegister(area) ? null : "All registers in this table are used";
+  }
 
   function addNetwork() {
     const added = model.createNetwork(networks);
@@ -107,10 +168,20 @@ export default function App() {
     let updated = networks;
     const addedIds: string[] = [];
     const failed: string[] = [];
+    const programs: { file: string; program: NonNullable<CodesysExport["program"]>; alone: boolean }[] = [];
     for (const file of files) {
       try {
         const document = new DOMParser().parseFromString(await file.text(), "application/xml");
         const imported = readCodesys(document, file.name);
+        if (imported.program) {
+          const alone = imported.networks.length + imported.nodes.length + imported.modbus.length === 0;
+          programs.push({ file: file.name, program: imported.program, alone });
+        }
+        for (const item of imported.modbus) {
+          const result = addCodesysModbus(updated, item, file.name);
+          updated = result.networks;
+          addedIds.push(result.networkId);
+        }
         for (const item of imported.networks) {
           const result = addCodesysNetwork(updated, item, findDevice, file.name);
           updated = result.networks;
@@ -130,17 +201,34 @@ export default function App() {
         failed.push(reason instanceof Error ? reason.message : String(reason));
       }
     }
+    // After all the networks, so that the order of the files doesn't matter.
+    for (const { file, program, alone } of programs) {
+      try {
+        const result = addProgram(updated, program, file);
+        updated = result.networks;
+        if (result.areaId) addedIds.push(result.areaId);
+        else if (alone) {
+          throw new Error(
+            updated.some(isModbus)
+              ? `${file} doesn't have the variables that the Modbus registers are mapped to.`
+              : `${file} has only program code. Import the Modbus TCP slave as well.`,
+          );
+        }
+      } catch (reason) {
+        failed.push(reason instanceof Error ? reason.message : String(reason));
+      }
+    }
     if (addedIds.length > 0) change(updated, addedIds[0]);
     if (failed.length > 0) setError(failed.join(" "));
   }
 
   function managerBlocked(): Blocked {
-    if (!network) return "Add or select a network first";
+    if (!network) return NO_NETWORK;
     return model.createManager(network) ? null : "This network already has a CANopen and a J1939 manager";
   }
 
   function nodeBlocked(): Blocked {
-    if (!network) return "Add or select a network first";
+    if (!network) return NO_NETWORK;
     if (!manager) return "Add a manager to this network first";
     if (model.createNode(network, manager)) return null;
     return manager.protocol === "canopen" ? "All 127 node IDs are in use" : "All source addresses are in use";
@@ -162,9 +250,11 @@ export default function App() {
     return "This node has no free PDO numbers";
   }
 
+  const canRemove = selected !== null || modbusModel.canRemoveModbus(modbus);
+
   function remove() {
-    if (!selected) return;
-    const parentId = model.parentIds(selected).at(-1);
+    if (!canRemove) return;
+    const parentId = model.pathTo(networks, selectedId).at(-1);
     const remaining = model.removeItem(networks, selectedId!);
     change(remaining, parentId ?? remaining[0]?.id ?? null);
   }
@@ -207,23 +297,36 @@ export default function App() {
   const sections = getRibbonSections(menu, {
     theme,
     setTheme,
-    addNetwork,
-    addManager,
-    managerBlocked: managerBlocked(),
-    addNode,
-    nodeBlocked: nodeBlocked(),
-    addFromEds,
-    importCodesys,
-    importBlocked: importBlocked(),
-    addObject,
-    objectBlocked: {
-      tpdo: objectBlocked("tpdo"),
-      rpdo: objectBlocked("rpdo"),
-      heartbeat: objectBlocked("heartbeat"),
-      sync: objectBlocked("sync"),
+    protocol,
+    setProtocol,
+    can: {
+      addNetwork,
+      addManager,
+      managerBlocked: managerBlocked(),
+      addNode,
+      nodeBlocked: nodeBlocked(),
+      addFromEds,
+      importBlocked: importBlocked(),
+      addObject,
+      objectBlocked: {
+        tpdo: objectBlocked("tpdo"),
+        rpdo: objectBlocked("rpdo"),
+        heartbeat: objectBlocked("heartbeat"),
+        sync: objectBlocked("sync"),
+      },
     },
+    modbus: {
+      addNetwork: addModbusNetwork,
+      addServer,
+      serverBlocked: modbus ? null : NO_NETWORK,
+      addArea,
+      areaBlocked: { holding: areaBlocked("holding"), input: areaBlocked("input") },
+      addRegister,
+      registerBlocked: registerBlocked(),
+    },
+    importCodesys,
     remove,
-    canRemove: selected !== null,
+    canRemove,
     undo,
     canUndo: project.canUndo,
     redo,
@@ -259,7 +362,8 @@ export default function App() {
 
           <Panel minSize="300px">
             <MainPanel
-              {...{ tab, network, analysis, selectedId }}
+              {...{ protocol, tab, analysis, selectedId }}
+              network={modbus?.network ?? network}
               onTab={setTab}
               onSelect={project.select}
               timeline={{ spanMs, playing }}
@@ -272,12 +376,16 @@ export default function App() {
           <SidePanel title="Properties" side="right" {...sides.right}>
             <Group orientation="vertical">
               <Panel id="properties" defaultSize="60" minSize="100px">
-                <PropertiesPanel
-                  item={selected}
-                  onChange={(item) => change(model.replaceItem(networks, item))}
-                  onImportEds={(node) => importEds(node, false)}
-                  onApplyEds={applyDevice}
-                />
+                {modbus ? (
+                  <ModbusProperties item={modbus} onChange={(item) => change(model.replaceItem(networks, item))} />
+                ) : (
+                  <PropertiesPanel
+                    item={selected}
+                    onChange={(item) => change(model.replaceItem(networks, item))}
+                    onImportEds={(node) => importEds(node, false)}
+                    onApplyEds={applyDevice}
+                  />
+                )}
               </Panel>
               {/* Only a PDO has contents. Otherwise Properties gets the full height. */}
               {selected?.type === "object" && model.isPdo(selected.object) && (

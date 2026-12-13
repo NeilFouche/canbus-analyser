@@ -1,5 +1,5 @@
 /**
- * Reads CAN networks and nodes from a CODESYS PLCopenXML export (seen with
+ * Reads CAN networks, nodes and Modbus TCP servers from a CODESYS PLCopenXML export (seen with
  * V3.5 SP16).
  * Pure functions: the caller parses the XML and hands over the document.
  *
@@ -26,6 +26,7 @@ import {
   defaultCobId,
   deviceName,
   isPdo,
+  type AnyNetwork,
   type CanNode,
   type DeviceInfo,
   type Manager,
@@ -35,6 +36,8 @@ import {
   type Pdo,
   type Protocol,
 } from "./network.ts";
+import { isModbus, type CodesysModbus } from "./modbus.ts";
+import { readProgram, type Program } from "./program.ts";
 
 export type CodesysNode = {
   /** Id of the device in the CODESYS project. Stays the same between exports. */
@@ -305,17 +308,68 @@ function readNetwork(device: Element): CodesysNetwork {
   return { ...identity, baudRate: kbits * 1000, managers };
 }
 
+// --- Modbus TCP ----------------------------------------------------------
+
+const ETHERNET = "Common.Ethernet";
+/** Device type of "ModbusTCP Slave Device", where the controller is the server. */
+const MODBUS_SERVER_TYPE = "115";
+
+const isModbusServer = (device: Element) => textOf(elements(device, "Type")[0]) === MODBUS_SERVER_TYPE;
+
+/**
+ * An Ethernet adapter with the Modbus servers below it. CODESYS names both
+ * tables from the client's side: the holding registers are inputs of the
+ * program, and the input registers are its outputs.
+ */
+function readModbus(adapter: Element): CodesysModbus {
+  // "[192,168,1,80]"
+  const address = (readParameters(adapter, ETHERNET).valueOf(0).match(/\d+/g) ?? []).join(".");
+  const servers = devicesBelow(adapter).filter(isModbusServer).map((device) => {
+    const { parameters, numberOf } = readParameters(device);
+    const start = (name: string) => {
+      const addresses = parameters.get(20);
+      const element = addresses && elements(addresses, "Element").find((item) => item.getAttribute("name") === name);
+      return parseNumber(textOf(element)) ?? 0;
+    };
+    const variable = (id: number) => {
+      const channel = parameters.get(id);
+      return channel ? textOf(childElement(channel, "Mapping")) : "";
+    };
+    return {
+      ...identify(device),
+      port: numberOf(6) ?? 502,
+      areas: [
+        { table: "holding" as const, start: start("HoldingRegister"), size: numberOf(3) ?? 0, variable: variable(1000) },
+        { table: "input" as const, start: start("InputRegister"), size: numberOf(4) ?? 0, variable: variable(2000) },
+      ].filter(({ size }) => size > 0),
+    };
+  });
+  return { ...identify(adapter), address, servers };
+}
+
+export type CodesysExport = {
+  networks: CodesysNetwork[];
+  nodes: CodesysNode[];
+  modbus: CodesysModbus[];
+  /** Data types and global variables, when the export has them. */
+  program: Program | null;
+};
+
 /**
  * An export of a CAN bus gives networks. An export of single nodes doesn't say
  * which bus they are on, and gives nodes only.
  *
  * Throws an Error with a readable message when there is nothing to import.
  */
-export function readCodesys(document: Document, fileName: string): { networks: CodesysNetwork[]; nodes: CodesysNode[] } {
+export function readCodesys(document: Document, fileName: string): CodesysExport {
   const isExport = document.documentElement?.nodeName === "project";
   const devices = isExport ? elements(document, "Device") : [];
   const networks = devices.filter((device) => connects(device, BUS, false)).map(readNetwork);
-  if (networks.length > 0) return { networks, nodes: [] };
+  const modbus = devices
+    .filter((device) => connects(device, ETHERNET, false) && devicesBelow(device).some(isModbusServer))
+    .map(readModbus);
+  const program = isExport ? readProgram(document) : null;
+  if (networks.length > 0) return { networks, nodes: [], modbus, program };
 
   // Without its bus there is no baud rate, so don't import half a network.
   if (devices.some((device) => connects(device, BUS, true))) {
@@ -325,8 +379,10 @@ export function readCodesys(document: Document, fileName: string): { networks: C
     .filter((device) => connects(device, INTERFACES.canopen, true))
     .map(readNode)
     .filter((node) => node !== null);
-  if (nodes.length === 0) throw new Error(`${fileName} has no CAN networks or CANopen nodes exported from CODESYS.`);
-  return { networks, nodes };
+  if (nodes.length === 0 && modbus.length === 0 && !program) {
+    throw new Error(`${fileName} has no CAN networks, CANopen nodes, Modbus TCP slaves or data types exported from CODESYS.`);
+  }
+  return { networks, nodes, modbus, program };
 }
 
 /**
@@ -380,13 +436,15 @@ export function addCodesysNode<T extends Manager>(
  * nodes that are not in the export.
  */
 export function addCodesysNetwork(
-  networks: Network[],
+  networks: AnyNetwork[],
   imported: CodesysNetwork,
   findKnown: (node: CodesysNode) => EdsDevice | null,
   fileName: string,
-): { networks: Network[]; networkId: string } {
+): { networks: AnyNetwork[]; networkId: string } {
   const { objectId } = imported;
-  const existing = objectId ? networks.find((network) => network.codesys?.objectId === objectId) : undefined;
+  const existing = objectId
+    ? networks.find((network): network is Network => !isModbus(network) && network.codesys?.objectId === objectId)
+    : undefined;
 
   const managers = imported.managers.map((item): Manager => {
     const before = existing?.managers.find((manager) => manager.protocol === item.protocol);

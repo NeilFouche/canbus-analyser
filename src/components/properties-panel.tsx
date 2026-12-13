@@ -1,4 +1,4 @@
-import { FileInput, TriangleAlert } from "lucide-react";
+import { FileInput } from "lucide-react";
 import { DEVICE_LIBRARY } from "../libs/device-library";
 import { defaultPeriod, sentByManager } from "../model/analysis";
 import type { EdsDevice } from "../model/eds";
@@ -31,6 +31,7 @@ import {
 } from "../model/network";
 import { CheckboxField, CobIdField, Detail, Details, NumberField, OptionalNumberField, SelectField, TextField } from "./fields";
 import { PanelFrame } from "./panel-frame";
+import { Problem } from "./problem";
 
 type Props = {
   item: Located | null;
@@ -56,14 +57,14 @@ export function PropertiesPanel({ item, onChange, onImportEds, onApplyEds }: Pro
     case "manager":
       return (
         <PanelFrame title={`Properties: ${PROTOCOLS[item.manager.protocol].managerName}`}>
-          <Problem network={item.network} id={item.manager.id} />
+          <Problem>{findProblems(item.network).get(item.manager.id)}</Problem>
           <ManagerProperties key={item.manager.id} network={item.network} manager={item.manager} onChange={onChange} />
         </PanelFrame>
       );
     case "node":
       return (
         <PanelFrame title={`Properties: Node ${item.node.nodeId}`}>
-          <Problem network={item.network} id={item.node.id} />
+          <Problem>{findProblems(item.network).get(item.node.id)}</Problem>
           <NodeProperties
             key={item.node.id}
             network={item.network}
@@ -78,7 +79,7 @@ export function PropertiesPanel({ item, onChange, onImportEds, onApplyEds }: Pro
       const { nodeId } = owner;
       return (
         <PanelFrame title={`Properties: ${objectLabel(object)}`}>
-          <Problem network={network} id={object.id} />
+          <Problem>{findProblems(network).get(object.id)}</Problem>
           {isPdo(object) && <PdoProperties key={object.id} {...{ network, manager, owner, onChange }} pdo={object} />}
           {object.kind === "heartbeat" && (
             <HeartbeatProperties key={object.id} {...{ nodeId, onChange }} heartbeat={object} />
@@ -88,19 +89,6 @@ export function PropertiesPanel({ item, onChange, onImportEds, onApplyEds }: Pro
       );
     }
   }
-}
-
-function Problem({ network, id }: { network: Network; id: string }) {
-  const problem = findProblems(network).get(id);
-  if (!problem) return null;
-  return (
-    <p className="problem">
-      <TriangleAlert size={16} aria-hidden />
-      <span>
-        <strong>Warning:</strong> {problem}
-      </span>
-    </p>
-  );
 }
 
 type OnChange = { onChange: Props["onChange"] };

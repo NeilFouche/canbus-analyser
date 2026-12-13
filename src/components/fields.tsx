@@ -211,10 +211,10 @@ export function Details({ children }: { children: ReactNode }) {
 }
 
 /** One line of Details. Left out when there is nothing to show. */
-export function Detail({ label, children, mono }: { label: string; children: ReactNode; mono?: boolean }) {
+export function Detail({ label, children, mono, hint }: { label: string; children: ReactNode; mono?: boolean; hint?: string }) {
   if (!children) return null;
   return (
-    <div className="detail">
+    <div className="detail" title={hint}>
       <dt>{label}</dt>
       <dd className={mono ? "mono" : undefined}>{children}</dd>
     </div>

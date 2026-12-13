@@ -1,5 +1,8 @@
+import { completeModbus, isModbus, modbusParentIds, locateModbus, type ModbusNetwork, type ModbusServer, type Register, type RegisterArea } from "./modbus.ts";
+
 /**
- * The data model: network > manager > node > object.
+ * The data model of a CAN bus: network > manager > node > object. Modbus is in
+ * modbus.ts. A project can hold networks of both kinds.
  *
  * The network is the physical bus. A manager belongs to one protocol running
  * on that bus, and groups the nodes that speak it.
@@ -11,6 +14,7 @@
 /** Bit rates supported by CANopen (CiA 301), plus the common 100 kbit/s. */
 export const BAUD_RATES = [1_000_000, 800_000, 500_000, 250_000, 125_000, 100_000, 50_000, 20_000, 10_000];
 
+/** A CAN bus. */
 export type Network = {
   id: string;
   name: string;
@@ -20,6 +24,8 @@ export type Network = {
   /** Where the network was imported from. null when it was added by hand. */
   codesys: CodesysOrigin | null;
 };
+
+export type AnyNetwork = Network | ModbusNetwork;
 
 /** The id is null when the export didn't give one. */
 export type CodesysOrigin = { objectId: string | null; fileName: string };
@@ -165,15 +171,16 @@ export type Station = CanopenManager | CanNode;
 
 export const isManager = (station: Manager | CanNode): station is Manager => "protocol" in station;
 
-/** An item in the tree together with the items above it. */
+/** An item on a CAN bus together with the items above it. */
 export type Located =
   | { type: "network"; network: Network }
   | { type: "manager"; network: Network; manager: Manager }
   | { type: "node"; network: Network; manager: Manager; node: CanNode }
   | { type: "object"; network: Network; manager: Manager; owner: Station; object: NodeObject };
 
-export function locate(networks: Network[], id: string | null): Located | null {
+export function locate(networks: AnyNetwork[], id: string | null): Located | null {
   for (const network of networks) {
+    if (isModbus(network)) continue;
     if (network.id === id) return { type: "network", network };
     for (const manager of network.managers) {
       if (manager.id === id) return { type: "manager", network, manager };
@@ -187,8 +194,11 @@ export function locate(networks: Network[], id: string | null): Located | null {
   return null;
 }
 
-/** Ids of the items above this one, from the network down. */
-export function parentIds(item: Located | null): string[] {
+/** Ids of the items above the one with this id, from the network down. */
+export const pathTo = (networks: AnyNetwork[], id: string | null): string[] =>
+  [...parentIds(locate(networks, id)), ...modbusParentIds(locateModbus(networks, id))];
+
+function parentIds(item: Located | null): string[] {
   switch (item?.type) {
     case "manager":
       return [item.network.id];
@@ -377,7 +387,7 @@ function firstFree(taken: number[], max: number, min = 1): number | null {
   return null;
 }
 
-export function createNetwork(existing: Network[]): Network {
+export function createNetwork(existing: AnyNetwork[]): Network {
   const names = existing.map((network) => network.name);
   let number = 1;
   while (names.includes(`CAN network ${number}`)) number++;
@@ -495,37 +505,44 @@ export function itemPositions(items: MappedItem[]): { item: MappedItem; position
 // Each function returns a new list and leaves the old one as it was, which is
 // what makes undo simple.
 
-type Item = Network | Manager | CanNode | NodeObject;
+type Item = AnyNetwork | ModbusServer | RegisterArea | Register | Manager | CanNode | NodeObject;
 
 /** Copies the tree, passing the list of items at every level through `edit`. */
-function mapTree(networks: Network[], edit: <T extends Item>(items: T[]) => T[]): Network[] {
-  return edit(networks).map((network) => ({
-    ...network,
-    managers: edit(network.managers).map((manager) => ({
-      ...manager,
-      ...(manager.protocol === "canopen" && { objects: edit(manager.objects) }),
-      nodes: edit(manager.nodes).map((node) => ({ ...node, objects: edit(node.objects) })),
-    })),
-  }));
+function mapTree(networks: AnyNetwork[], edit: <T extends Item>(items: T[]) => T[]): AnyNetwork[] {
+  const editServer = (server: ModbusServer) => ({
+    ...server,
+    areas: edit(server.areas).map((area) => ({ ...area, registers: edit(area.registers) })),
+  });
+  return edit(networks).map((network) => {
+    if (isModbus(network)) return { ...network, servers: edit(network.servers).map(editServer) };
+    return {
+      ...network,
+      managers: edit(network.managers).map((manager) => ({
+        ...manager,
+        ...(manager.protocol === "canopen" && { objects: edit(manager.objects) }),
+        nodes: edit(manager.nodes).map((node) => ({ ...node, objects: edit(node.objects) })),
+      })),
+    };
+  });
 }
 
 /** Replaces the item that has the same id. */
-export const replaceItem = (networks: Network[], item: Item): Network[] =>
+export const replaceItem = (networks: AnyNetwork[], item: Item): AnyNetwork[] =>
   mapTree(networks, <T extends Item>(items: T[]) =>
     items.map((current) => (current.id === item.id ? (item as Item as T) : current)),
   );
 
 /** Removes the item and everything below it. */
-export const removeItem = (networks: Network[], id: string): Network[] =>
+export const removeItem = (networks: AnyNetwork[], id: string): AnyNetwork[] =>
   mapTree(networks, (items) => items.filter((item) => item.id !== id));
 
-export const addManager = (networks: Network[], network: Network, manager: Manager): Network[] =>
+export const addManager = (networks: AnyNetwork[], network: Network, manager: Manager): AnyNetwork[] =>
   replaceItem(networks, { ...network, managers: [...network.managers, manager] });
 
-export const addNode = (networks: Network[], manager: Manager, node: CanNode): Network[] =>
+export const addNode = (networks: AnyNetwork[], manager: Manager, node: CanNode): AnyNetwork[] =>
   replaceItem(networks, { ...manager, nodes: [...manager.nodes, node] });
 
-export const addObject = (networks: Network[], owner: Station, object: NodeObject): Network[] =>
+export const addObject = (networks: AnyNetwork[], owner: Station, object: NodeObject): AnyNetwork[] =>
   replaceItem(networks, { ...owner, objects: [...owner.objects, object] });
 
 const KIND_ORDER: ObjectKind[] = ["sync", "heartbeat", "tpdo", "rpdo"];
@@ -541,13 +558,14 @@ export const sortedObjects = (station: Station) =>
 
 // --- Saved projects ------------------------------------------------------
 
-export const PROJECT_VERSION = 8;
+export const PROJECT_VERSION = 9;
 
 /**
  * Older projects. Version 1 had nodes directly on the network. Version 2 had
  * no node type, EDS details or COB-ID base. Version 3 had no short device name.
  * Version 4 had no CODESYS origin for nodes, and version 5 none for networks.
  * Version 6 had no entered period for PDOs, and version 7 no contents.
+ * Version 8 had CAN networks only.
  */
 type OldNetwork = Omit<Network, "managers"> & { managers?: Manager[]; nodes?: CanNode[] };
 
@@ -577,11 +595,13 @@ function completeNode(node: CanNode): CanNode {
  * Nodes from version 1 are placed under a manager. It gets no objects, so the
  * conversion adds no traffic, and a node that produced SYNC still does.
  */
-export function readProject(saved: { version?: unknown; networks?: unknown } | null): Network[] | null {
+export function readProject(saved: { version?: unknown; networks?: unknown } | null): AnyNetwork[] | null {
   if (!saved || !Array.isArray(saved.networks)) return null;
-  if (![1, 2, 3, 4, 5, 6, 7, PROJECT_VERSION].includes(saved.version as number)) return null;
+  if (![1, 2, 3, 4, 5, 6, 7, 8, PROJECT_VERSION].includes(saved.version as number)) return null;
 
-  return (saved.networks as OldNetwork[]).map(({ nodes = [], managers = [], ...network }) => {
+  return (saved.networks as (OldNetwork | ModbusNetwork)[]).map((item) => {
+    if (isModbus(item)) return completeModbus(item);
+    let { nodes = [], managers = [], ...network } = item;
     if (nodes.length > 0) {
       let nodeId = 127;
       while (nodeId > 1 && nodes.some((node) => node.nodeId === nodeId)) nodeId--;

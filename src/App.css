@@ -29,15 +29,6 @@ button, input, select { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--color-border);
   app-region: drag;
 }
-.app-logo {
-  align-self: center;
-  width: 38px;
-  height: 16px;
-  margin-right: 10px;
-  /* Cuts off the empty margin around the letters. */
-  object-view-box: inset(43px 32px 55px 26px);
-}
-@media (prefers-color-scheme: dark) { .app-logo { filter: brightness(1.5); } }
 .app-name { align-self: center; font-weight: 600; margin-right: 20px; }
 .tab-list { display: flex; align-self: stretch; gap: 4px; app-region: no-drag; }
 
@@ -65,7 +56,7 @@ button, input, select { font: inherit; color: inherit; }
 .ribbon-section {
   display: flex;
   flex-direction: column;
-  padding: 0 8px;
+  padding: 0 7px;
   border-right: 1px solid var(--color-border);
 }
 .ribbon-actions { display: flex; gap: 2px; flex: 1; }
@@ -73,9 +64,10 @@ button, input, select { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-width: 60px;
-  padding: 6px 6px 4px;
+  /* Leaves just enough height for a label of two lines. */
+  padding: 4px 6px 2px;
   border: 1px solid transparent;
   border-radius: var(--radius);
   background: none;
@@ -86,6 +78,15 @@ button, input, select { font: inherit; color: inherit; }
 .ribbon-action:active:not(:disabled),
 .ribbon-action.active { background: var(--color-selected); }
 .ribbon-action:disabled { opacity: 0.4; cursor: default; }
+.ribbon-action span { white-space: pre-line; }
+/* A logo without a label. */
+.ribbon-action:has(img:only-child) { justify-content: center; }
+/* Cuts off the empty margin around the letters. */
+.logo-can { width: 48px; height: 20px; object-view-box: inset(43px 32px 55px 26px); }
+.logo-modbus { height: 23px; }
+/* Only the cubes, without the name below them. */
+.logo-codesys { height: 24px; object-view-box: inset(0 15% 28% 15%); }
+@media (prefers-color-scheme: dark) { .logo-can, .logo-modbus { filter: brightness(1.5); } }
 .ribbon-section-label {
   text-align: center;
   font-size: 11px;
@@ -227,6 +228,20 @@ button, input, select { font: inherit; color: inherit; }
 .messages tr.selected .state.muted { color: inherit; }
 .cell-button { padding: 0; border: none; background: none; cursor: pointer; }
 .states { display: flex; gap: 12px; }
+
+
+/* Modbus registers: the same table, with a heading row for every area */
+.registers .register-description { width: 100%; max-width: 0; min-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+.registers .register-type { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+.registers tr { scroll-margin-top: 30px; }
+.registers .group td { height: 32px; background: var(--color-hover); border-bottom: 1px solid var(--color-border); }
+.registers .group.selected td { background: var(--color-selected); }
+.registers .group .cell-button { font-weight: 600; }
+.registers .group span { margin-left: 12px; color: var(--color-text-muted); }
+.registers .group .state { color: var(--color-text); }
+.registers .empty { pointer-events: none; color: var(--color-text-muted); }
+.bits { margin: 0; padding: 0; list-style: none; }
+.bits .mono { margin-right: 6px; color: var(--color-text-muted); }
 
 /* Analysis */
 .analysis { box-sizing: border-box; display: flex; min-height: 100%; padding: 12px; }

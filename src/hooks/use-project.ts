@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from "react";
-import { PROJECT_VERSION, readProject, type Network } from "../model/network";
+import { PROJECT_VERSION, readProject, type AnyNetwork } from "../model/network";
 
 /**
  * The networks being edited, the selected item, and undo history.
@@ -8,12 +8,12 @@ import { PROJECT_VERSION, readProject, type Network } from "../model/network";
 const STORAGE_KEY = "project";
 const MAX_UNDO = 100;
 
-type Snapshot = { networks: Network[]; selectedId: string | null };
+type Snapshot = { networks: AnyNetwork[]; selectedId: string | null };
 type State = Snapshot & { past: Snapshot[]; future: Snapshot[] };
 
 type Action =
   | { type: "select"; id: string | null }
-  | { type: "change"; networks: Network[]; selectedId?: string | null }
+  | { type: "change"; networks: AnyNetwork[]; selectedId?: string | null }
   | { type: "undo" }
   | { type: "redo" };
 
@@ -77,7 +77,7 @@ export function useProject() {
     canRedo: state.future.length > 0,
     select: (id: string | null) => dispatch({ type: "select", id }),
     /** Leave selectedId out to keep the current selection. */
-    change: (networks: Network[], selectedId?: string | null) => dispatch({ type: "change", networks, selectedId }),
+    change: (networks: AnyNetwork[], selectedId?: string | null) => dispatch({ type: "change", networks, selectedId }),
     undo: () => dispatch({ type: "undo" }),
     redo: () => dispatch({ type: "redo" }),
   };

@@ -1,6 +1,6 @@
 import { Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
-import { formatHex, type Network } from "../model/network";
+import { formatHex, type AnyNetwork } from "../model/network";
 import { search, type Hit } from "../model/search";
 
 type FieldProps = {
@@ -18,8 +18,8 @@ function FinderField({ query, onQuery, onKeyDown, inputRef }: FieldProps) {
         ref={inputRef}
         value={query}
         placeholder="Find"
-        aria-label="Find a signal, variable, message or node"
-        title="Find a signal, variable, message or node (Ctrl+F)"
+        aria-label="Find a signal, variable, message, node or register"
+        title="Find a signal, variable, message, node or register (Ctrl+F)"
         spellCheck={false}
         onChange={(event) => onQuery(event.target.value)}
         onKeyDown={onKeyDown}
@@ -36,7 +36,7 @@ function FinderField({ query, onQuery, onKeyDown, inputRef }: FieldProps) {
 const keyOf = (hit: Hit) => `${hit.id} ${hit.position ?? ""}`;
 
 type Props = {
-  networks: Network[];
+  networks: AnyNetwork[];
   query: string;
   onQuery: (query: string) => void;
   onOpen: (hit: Hit) => void;
@@ -94,10 +94,11 @@ export function Finder({ networks, query, onQuery, onOpen, inputRef }: Props) {
                   <span className="hit-place">
                     <span>
                       {hit.place}
-                      {hit.position !== null && `, byte ${hit.position}`}
+                      {hit.position !== null && `, ${hit.kind === "signal" ? "byte " : ""}${hit.position}`}
                       {hit.disabled && ", disabled"}
                     </span>
                     {hit.cobId !== null && <span className="mono">{formatHex(hit.cobId)}</span>}
+                    {hit.address && <span className="mono">{hit.address}</span>}
                   </span>
                 </button>
               </li>

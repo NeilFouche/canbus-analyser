@@ -1,7 +1,8 @@
 /**
- * Finds nodes, objects and the signals inside PDOs, on all networks.
+ * Finds nodes, objects, the signals inside PDOs and Modbus registers, on all networks.
  * Answers questions such as "which message carries the E-Stop?".
  */
+import { isModbus, registerAddress, TABLES, type ModbusNetwork } from "./modbus.ts";
 import {
   effectiveCobId,
   formatHex,
@@ -12,6 +13,7 @@ import {
   objectLabel,
   sortedNodes,
   sortedObjects,
+  type AnyNetwork,
   type Network,
   type ObjectKind,
   type Station,
@@ -20,11 +22,13 @@ import {
 export type Hit = {
   /** The node or object to select. */
   id: string;
-  kind: "node" | "signal" | ObjectKind;
+  kind: "node" | "signal" | "register" | ObjectKind;
   title: string;
   /** Where it is: "Node 81 TPDO1". */
   place: string;
   cobId: number | null;
+  /** Of a register: the address used in a request. */
+  address?: string;
   /** Of a signal: where it is in the frame, as in itemPositions. */
   position: string | null;
   variable: string;
@@ -42,7 +46,7 @@ const simplify = (text: string) => text.toLowerCase().replace(/16#/g, "0x").repl
  * Names given by the user come first, then names from the device, then matches
  * in variables. Spare signals and disabled PDOs go last.
  */
-export function search(networks: Network[], query: string): Hit[] {
+export function search(networks: AnyNetwork[], query: string): Hit[] {
   const words = simplify(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
   const found: { hit: Hit; rank: number }[] = [];
@@ -90,7 +94,30 @@ export function search(networks: Network[], query: string): Hit[] {
     }
   }
 
+  function searchModbus(network: ModbusNetwork) {
+    const none = { cobId: null, position: null, variable: "", disabled: false };
+    for (const server of network.servers) {
+      for (const area of server.areas) {
+        const { label } = TABLES[area.table];
+        const around = `${network.name}\n${server.name}\n${label} modbus`;
+        check({ ...none, id: area.id, kind: "register", title: label, place: server.name, variable: area.variable }, [label, area.variable], around);
+        for (const register of area.registers) {
+          const hit = { ...none, id: register.id, kind: "register" as const, place: label, address: registerAddress(area, register) };
+          const { name, description, bits } = register;
+          check({ ...hit, title: name }, [name, description], around);
+          for (const { bit, description: meaning } of bits) {
+            check({ ...hit, title: meaning, place: `${label}, ${name}`, position: `bit ${bit}` }, [meaning], `${around}\n${name}`);
+          }
+        }
+      }
+    }
+  }
+
   for (const network of networks) {
+    if (isModbus(network)) {
+      searchModbus(network);
+      continue;
+    }
     for (const manager of network.managers) {
       if (manager.protocol === "canopen") searchStation(network, manager);
       for (const node of sortedNodes(manager)) searchStation(network, node);

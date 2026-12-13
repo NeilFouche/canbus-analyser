@@ -109,8 +109,8 @@ test("the same device is updated, keeping names and SYNC", () => {
 });
 
 test("files without CANopen nodes are refused", () => {
-  assert.throws(() => read({ iface: "Common.PCI" }), /no CAN networks or CANopen nodes/);
-  assert.throws(() => readCodesys(parse("<html><Device /></html>"), "x.xml"), /no CAN networks or CANopen nodes/);
+  assert.throws(() => read({ iface: "Common.PCI" }), /no CAN networks, CANopen nodes/);
+  assert.throws(() => readCodesys(parse("<html><Device /></html>"), "x.xml"), /no CAN networks, CANopen nodes/);
 });
 
 // --- A whole CAN bus -------------------------------------------------------

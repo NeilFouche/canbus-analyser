@@ -63,7 +63,7 @@ test("a manager takes no PDOs, and its node ID is not given to a node", () => {
 test("parents of an object on a node and on the manager", () => {
   const networks = build([[1, ["tpdo"]]]);
   const [network] = networks, [manager] = network.managers, [node] = manager.nodes;
-  const parents = (object) => model.parentIds(model.locate(networks, object.id));
+  const parents = (object) => model.pathTo(networks, object.id);
   assert.deepEqual(parents(node.objects[0]), [network.id, manager.id, node.id]);
   assert.deepEqual(parents(manager.objects[0]), [network.id, manager.id]);
 });

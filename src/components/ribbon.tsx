@@ -16,8 +16,12 @@ export function Ribbon({ sections }: { sections: RibbonSection[] }) {
                 title={hint}
                 onClick={run}
               >
-                <Icon size={24} strokeWidth={1.6} />
-                <span>{label}</span>
+                {"src" in Icon ? (
+                  <img className={Icon.className} src={Icon.src} alt={Icon.hasName ? label : ""} draggable={false} />
+                ) : (
+                  <Icon size={24} strokeWidth={1.6} />
+                )}
+                {!("src" in Icon && Icon.hasName) && <span>{label}</span>}
               </button>
             ))}
           </div>

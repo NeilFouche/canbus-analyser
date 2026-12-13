@@ -1,11 +1,14 @@
 import { Maximize2, Minimize2 } from "lucide-react";
 import type { Analysis } from "../model/analysis";
+import { isModbus, type ModbusNetwork } from "../model/modbus";
 import type { Network } from "../model/network";
+import type { ProtocolKey } from "../config/ribbon";
 import { BusLoad } from "./bus-load";
 import { FrequencyPanel } from "./frequency-panel";
 import { MessagesPanel } from "./messages-panel";
 import { PanelFrame } from "./panel-frame";
 import { IdMapPanel } from "./id-map-panel";
+import { RegistersPanel } from "./registers-panel";
 import { Tabs } from "./tabs";
 import { TimelinePanel } from "./timeline-panel";
 
@@ -18,10 +21,13 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "frequency", label: "Frequency" },
 ];
 
+const MODBUS_TABS = [{ key: "registers", label: "Registers" }];
+
 type Props = {
+  protocol: ProtocolKey;
   tab: TabKey;
   onTab: (tab: TabKey) => void;
-  network: Network | null;
+  network: Network | ModbusNetwork | null;
   analysis: Analysis | null;
   selectedId: string | null;
   onSelect: (id: string) => void;
@@ -34,18 +40,31 @@ type Props = {
 
 /** The middle of the window: everything about the selected network, in tabs. */
 export function MainPanel(props: Props) {
-  const { tab, onTab, network, analysis, selectedId, onSelect, timeline, maximized, onToggleMaximized } = props;
+  const { protocol, tab, onTab, network: shown, analysis, selectedId, onSelect, timeline, maximized, onToggleMaximized } = props;
   const MaximizeIcon = maximized ? Minimize2 : Maximize2;
   const maximizeLabel = maximized ? "Restore panels" : "Maximize";
+  const modbus = shown && isModbus(shown) ? shown : null;
+  const network = shown && !isModbus(shown) ? shown : null;
   const title = (
     <>
-      <Tabs label="View" items={TABS} active={tab} onChange={onTab} />
-      <span className="panel-subject">{network?.name}</span>
+      {protocol === "modbus" ? (
+        <Tabs label="View" items={MODBUS_TABS} active="registers" onChange={() => {}} />
+      ) : (
+        <Tabs label="View" items={TABS} active={tab} onChange={onTab} />
+      )}
+      <span className="panel-subject">{shown?.name}</span>
       <button className="icon-button" title={maximizeLabel} aria-label={maximizeLabel} onClick={onToggleMaximized}>
         <MaximizeIcon size={16} strokeWidth={1.8} aria-hidden />
       </button>
     </>
   );
+  if (modbus) {
+    return (
+      <PanelFrame title={title} bodyKey={modbus.id}>
+        <RegistersPanel network={modbus} {...{ selectedId, onSelect }} />
+      </PanelFrame>
+    );
+  }
   const hasEcus = network?.managers.some((manager) => manager.protocol === "j1939" && manager.nodes.length > 0);
   const footer = analysis && analysis.messages.length > 0 && <BusLoad analysis={analysis} />;
   return (

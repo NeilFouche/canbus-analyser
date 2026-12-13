@@ -1,4 +1,3 @@
-import logo from "../../data/images/CAN_Logo.svg.webp";
 import { MENUS, type MenuKey } from "../config/ribbon";
 import { Tabs } from "./tabs";
 
@@ -11,9 +10,7 @@ type Props = {
 export function MenuBar({ active, onChange }: Props) {
   return (
     <header className="menu-bar">
-      {/* The logo is the first word of the name: CAN Bus Analyzer. */}
-      <img className="app-logo" src={logo} alt="CAN" draggable={false} />
-      <span className="app-name">Bus Analyzer</span>
+      <span className="app-name">Fieldbus Analyzer</span>
       <Tabs label="Menu" items={MENUS} active={active} onChange={onChange} />
     </header>
   );

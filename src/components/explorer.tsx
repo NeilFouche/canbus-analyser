@@ -11,22 +11,24 @@ import {
   Timer,
   TriangleAlert,
   type LucideIcon,
+  EthernetPort,
+  Server,
 } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { TABLES, findModbusProblems, isModbus, type ModbusNetwork } from "../model/modbus";
 import {
   effectiveCobId,
   findProblems,
   formatHex,
   isPdo,
   isManager,
-  locate,
   namedLabel,
-  parentIds,
+  pathTo,
   sortedNodes,
   sortedObjects,
+  type AnyNetwork,
   type CanNode,
   type Manager,
-  type Network,
   type ObjectKind,
 } from "../model/network";
 import type { Hit } from "../model/search";
@@ -34,7 +36,7 @@ import { Finder } from "./finder";
 import { PanelFrame } from "./panel-frame";
 
 type Props = {
-  networks: Network[];
+  networks: AnyNetwork[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   onDelete: () => void;
@@ -65,8 +67,9 @@ type Row = {
 };
 
 /** The tree as a flat list, without the rows inside collapsed items. */
-function visibleRows(networks: Network[], collapsed: Set<string>): Row[] {
+function visibleRows(networks: AnyNetwork[], collapsed: Set<string>): Row[] {
   return networks.flatMap((network) => {
+    if (isModbus(network)) return modbusRows(network, collapsed);
     const problems = findProblems(network);
     const row: Row = {
       id: network.id,
@@ -80,6 +83,53 @@ function visibleRows(networks: Network[], collapsed: Set<string>): Row[] {
     if (collapsed.has(network.id)) return [row];
     return [row, ...network.managers.flatMap((manager) => stationRows(manager, network.id, 2, problems, collapsed))];
   });
+}
+
+/** A Modbus network down to its areas. The registers are too many for the tree. */
+function modbusRows(network: ModbusNetwork, collapsed: Set<string>): Row[] {
+  const problems = findModbusProblems(network);
+  const { id, name, servers } = network;
+  const areas = servers.flatMap((server) => server.areas);
+  // A problem stays visible when the item it belongs to is hidden, such as a register.
+  const inside = (hidden: typeof areas) =>
+    hidden.some((area) => problems.has(area.id) || area.registers.some((register) => problems.has(register.id)))
+      ? "Something inside has a warning."
+      : undefined;
+  const isCollapsed = collapsed.has(id);
+  const problem = isCollapsed ? inside(areas) : undefined;
+  const row: Row = { id, parentId: null, level: 1, icon: EthernetPort, label: name, detail: "Modbus TCP", hasChildren: servers.length > 0, problem };
+  if (isCollapsed) return [row];
+  return [
+    row,
+    ...servers.flatMap((server): Row[] => {
+      const closed = collapsed.has(server.id);
+      const serverRow: Row = {
+        id: server.id,
+        parentId: id,
+        level: 2,
+        icon: Server,
+        label: server.name,
+        detail: `Port ${server.port}`,
+        hasChildren: server.areas.length > 0,
+        problem: closed ? inside(server.areas) : undefined,
+      };
+      if (closed) return [serverRow];
+      return [
+        serverRow,
+        ...server.areas.map((area): Row => ({
+          id: area.id,
+          parentId: server.id,
+          level: 3,
+          // Seen from the controller, as for PDOs.
+          icon: area.table === "input" ? ArrowUpFromLine : ArrowDownToLine,
+          label: TABLES[area.table].label,
+          detail: String(area.size),
+          hasChildren: false,
+          problem: problems.get(area.id) ?? inside([area]),
+        })),
+      ];
+    }),
+  ];
 }
 
 /** A manager or node with its objects and, for a manager, its nodes. */
@@ -128,12 +178,15 @@ function stationRows(
   return [row, ...objects, ...nodes.flatMap((node) => stationRows(node, station.id, level + 1, problems, collapsed))];
 }
 
-export function Explorer({ networks, selectedId, onSelect, onDelete, onOpenHit, finderRef }: Props) {
+export function Explorer({ networks, selectedId: openId, onSelect, onDelete, onOpenHit, finderRef }: Props) {
   const [query, setQuery] = useState("");
   const searching = query.trim() !== "";
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const tree = useRef<HTMLDivElement>(null);
   const rows = visibleRows(networks, collapsed);
+  // Registers are not in the tree: show the area they are in.
+  const path = pathTo(networks, openId);
+  const selectedId = openId?.startsWith(`${path.at(-1)}/`) ? path.at(-1)! : openId;
   const selectedIndex = rows.findIndex((row) => row.id === selectedId);
 
   function setExpanded(id: string, expanded: boolean) {
@@ -149,12 +202,12 @@ export function Explorer({ networks, selectedId, onSelect, onDelete, onOpenHit, 
     const expanded = collapsed.has(row.id);
     setExpanded(row.id, expanded);
     // Don't leave the selection on a row that is now hidden.
-    if (!expanded && parentIds(locate(networks, selectedId)).includes(row.id)) onSelect(row.id);
+    if (!expanded && pathTo(networks, selectedId).includes(row.id)) onSelect(row.id);
   }
 
   // A newly added or restored item may sit in a collapsed part of the tree.
   useEffect(() => {
-    for (const id of parentIds(locate(networks, selectedId))) setExpanded(id, true);
+    for (const id of pathTo(networks, selectedId)) setExpanded(id, true);
     // Only when the selection changes: a parent can be collapsed afterwards.
   }, [selectedId]);
 
@@ -208,7 +261,7 @@ export function Explorer({ networks, selectedId, onSelect, onDelete, onOpenHit, 
         <>
           <Finder {...{ networks, query }} onQuery={setQuery} onOpen={onOpenHit} inputRef={finderRef} />
           {/* Only hidden during a search, so that it comes back as it was. */}
-          <div className="tree" role="tree" aria-label="CAN networks" ref={tree} hidden={searching} onKeyDown={handleKey}>
+          <div className="tree" role="tree" aria-label="Networks" ref={tree} hidden={searching} onKeyDown={handleKey}>
             {rows.map((row, index) => {
               const { id, level, icon: Icon, label, detail, mono, hasChildren, disabled, problem } = row;
               const expanded = !collapsed.has(id);
