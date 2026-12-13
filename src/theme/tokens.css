@@ -1,0 +1,46 @@
+/* Based on the Farm Manager desktop theme, with blue as the accent.
+   Green, amber and red are kept for bus status. */
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces. --color-menubar is repeated in electron/main.js. */
+  --color-background: light-dark(#f2f4f6, #191b1e);
+  --color-ribbon: light-dark(#f2f4f6, #1f2225);
+  --color-panel: light-dark(#ffffff, #24272b);
+  --color-menubar: light-dark(#ffffff, #24272b);
+
+  --color-accent: #10a0dc;
+  /* The accent, with enough contrast for thin marks in charts */
+  --color-data: light-dark(#0b7fb0, #2a9fd0);
+
+  /* The selected message in the charts: the hue of the CAN logo
+     (#05734e), but lighter, because the logo itself is as dark as the blue. */
+  --color-highlight: light-dark(#0abf81, #2ee0a0);
+
+  /* Neutrals */
+  --color-text: light-dark(#1f2328, #e4e7ea);
+  --color-text-muted: light-dark(#626a75, #9aa3ad);
+  --color-border: light-dark(#dde1e6, #383d43);
+  --color-hover: light-dark(#e8ebef, #30353a);
+  --color-selected: light-dark(#d5eefa, #17445a);
+
+  /* State only, always next to an icon and a word */
+  --color-ok: light-dark(#1b7a3d, #5cc47f);
+  --color-warning: light-dark(#8a5a00, #f0b849);
+  --color-error: light-dark(#c62828, #ff8a80);
+
+  /* The parts of the bus load scale */
+  --color-load-low: light-dark(#2b93c4, #2a86b3);
+  --color-load-good: light-dark(#2fa866, #2f9a60);
+  --color-load-busy: light-dark(#f2bd2c, #d9a520);
+  --color-load-over: light-dark(#d9483f, #cf4a42);
+
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 6px;
+  --gap: 6px;
+}

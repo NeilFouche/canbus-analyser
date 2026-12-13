@@ -1,0 +1,1909 @@
+; DELTA ELECTRONIC, INC.
+
+; Network: CANopen
+; Modlue: 
+; Device: 
+; Model: 
+; Create by EDS Builder software
+
+[FileInfo]
+FileName=cpm.eds
+FileVersion=1
+FileRevision=4
+EDSVersion=4.1
+Description=BR_CanbusValve_Rev1
+CreationTime=12:58PM
+CreationDate=31-08-2023
+CreatedBy=Bosch Rexroth AG
+ModificationTime=12:58PM
+ModificationDate=31-08-2023
+ModifiedBy=JJ
+
+[DeviceInfo]
+VendorName=Bosch Rexroth AG - Mobile Hydraulics
+VendorNumber=0x00000024
+ProductName=BR_CanbusValve
+ProductNumber=0x00000001
+RevisionNumber=0x00010002
+OrderCode=R917009093 (CPM-1x for safety application / not spare part)
+BaudRate_10=0
+BaudRate_20=0
+BaudRate_50=0
+BaudRate_125=1
+BaudRate_250=1
+BaudRate_500=1
+BaudRate_800=0
+BaudRate_1000=1
+SimpleBootUpMaster=0
+SimpleBootUpSlave=1
+Granularity=0x08
+DynamicChannelsSupported=0
+GroupMessaging=0
+NrOfRXPDO=2
+NrOfTXPDO=1
+LSS_Supported=1
+
+[DummyUsage]
+Dummy0001=0
+Dummy0002=0
+Dummy0003=0
+Dummy0004=0
+Dummy0005=1
+Dummy0006=1
+Dummy0007=1
+
+[Comments]
+Lines=5
+Line1=CPM-1x Productcode 0x41011 / R917009093
+Line2=
+Line3=EDS-File for CPM safety according to
+Line4=CANopen specification DS301
+Line5=Device supports DSP408 and DSP401
+
+[MandatoryObjects]
+SupportedObjects=3
+1=0x1000
+2=0x1001
+3=0x1018
+
+[1000]
+ParameterName=Device type
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00000198
+PDOMapping=0
+
+[1001]
+ParameterName=Error register
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x00
+PDOMapping=1
+
+[1018]
+ParameterName=Identity object
+ObjectType=9
+SubNumber=5
+
+[1018sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[1018sub1]
+ParameterName=Vendor ID
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+LowLimit=0x00000024
+HighLimit=0x00000024
+DefaultValue=0x00000024
+PDOMapping=0
+
+[1018sub2]
+ParameterName=Product code
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+LowLimit=0x00041000
+HighLimit=0x000410FF
+PDOMapping=0
+
+[1018sub3]
+ParameterName=Revision number
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x00010002
+PDOMapping=0
+
+[1018sub4]
+ParameterName=Serial number
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+PDOMapping=0
+
+[OptionalObjects]
+SupportedObjects=36
+1=0x1002
+2=0x1003
+3=0x1005
+4=0x1008
+5=0x1009
+6=0x100A
+7=0x100B
+8=0x1010
+9=0x1011
+10=0x1014
+11=0x1015
+12=0x1016
+13=0x1017
+14=0x1023
+15=0x1028
+16=0x1029
+17=0x1200
+18=0x1400
+19=0x1401
+20=0x1600
+21=0x1601
+22=0x1800
+23=0x1A00
+24=0x6040
+25=0x6041
+26=0x6042
+27=0x604E
+28=0x604F
+29=0x6057
+30=0x605F
+31=0x6300
+32=0x6301
+33=0x6350
+34=0x6360
+35=0x6361
+36=0x6362
+
+[1002]
+ParameterName=Manufacturer status register
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+PDOMapping=1
+
+[1003]
+ParameterName=Predefined error field (error list)
+ObjectType=8
+SubNumber=8
+
+[1003sub0]
+ParameterName=Number of entries (write value 0 to erase list)
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x0
+HighLimit=0x7
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub1]
+ParameterName=Standard error field 1
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub2]
+ParameterName=Standard error field 2
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub3]
+ParameterName=Standard error field 3
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub4]
+ParameterName=Standard error field 4
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub5]
+ParameterName=Standard error field 5
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub6]
+ParameterName=Standard error field 6
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1003sub7]
+ParameterName=Standard error field 7
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1005]
+ParameterName=COB-ID sync message
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+LowLimit=0x80
+HighLimit=0x80
+DefaultValue=0x80
+PDOMapping=0
+
+[1008]
+ParameterName=Manufacturer device name
+ObjectType=7
+DataType=0x0009
+AccessType=const
+DefaultValue=CPM
+PDOMapping=0
+
+[1009]
+ParameterName=Manufacturer hardware version
+ObjectType=7
+DataType=0x0009
+AccessType=const
+PDOMapping=0
+
+[100A]
+ParameterName=Manufacturer software version
+ObjectType=7
+DataType=0x0009
+AccessType=const
+PDOMapping=0
+
+[100B]
+ParameterName=Node-ID (0 = Plug'n'Drive, 255 = LSS, 1 .. 127 = working range)
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0
+HighLimit=255
+PDOMapping=0
+
+[1010]
+ParameterName=Store parameters
+ObjectType=8
+SubNumber=4
+
+[1010sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=3
+PDOMapping=0
+
+[1010sub1]
+ParameterName=Save all parameters
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1010sub2]
+ParameterName=Save communication parameters
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1010sub3]
+ParameterName=Save application parameters
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1011]
+ParameterName=Restore default parameters
+ObjectType=8
+SubNumber=2
+
+[1011sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[1011sub1]
+ParameterName=Restore to default parameters
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1014]
+ParameterName=COB-ID emergency
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x80
+PDOMapping=0
+
+[1015]
+ParameterName=Inhibit time emergency [100µs]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=20400
+DefaultValue=0
+PDOMapping=0
+
+[1016]
+ParameterName=Consumer heartbeat time
+ObjectType=8
+SubNumber=2
+
+[1016sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[1016sub1]
+ParameterName=Consumer heartbeat time [8ms]
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+LowLimit=0x00000000
+HighLimit=0x007FFFFF
+DefaultValue=0x0000000
+PDOMapping=0
+
+[1017]
+ParameterName=Producer heartbeat time [8ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=2040
+DefaultValue=0
+PDOMapping=0
+
+[1023]
+ParameterName=OS command
+ObjectType=9
+SubNumber=4
+
+[1023sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=1
+HighLimit=3
+DefaultValue=3
+PDOMapping=0
+
+[1023sub1]
+ParameterName=Command
+ObjectType=7
+DataType=0x000A
+AccessType=wo
+PDOMapping=0
+
+[1023sub2]
+ParameterName=Status
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+PDOMapping=0
+
+[1023sub3]
+ParameterName=Reply
+ObjectType=7
+DataType=0x000A
+AccessType=ro
+PDOMapping=0
+
+[1028]
+ParameterName=Emergency consumer object
+ObjectType=8
+SubNumber=2
+
+[1028sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=1
+HighLimit=1
+DefaultValue=1
+PDOMapping=0
+
+[1028sub1]
+ParameterName=COB-ID emergency consumer
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+LowLimit=0x00000000
+HighLimit=0x800007FF
+DefaultValue=0x80000000
+PDOMapping=0
+
+[1029]
+ParameterName=Error behaviour
+ObjectType=8
+SubNumber=2
+
+[1029sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=1
+HighLimit=4
+DefaultValue=1
+PDOMapping=0
+
+[1029sub1]
+ParameterName=Communication state machine behaviour
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x0
+HighLimit=0x2
+DefaultValue=0x1
+PDOMapping=0
+
+[1200]
+ParameterName=Server SDO parameter
+ObjectType=9
+SubNumber=3
+
+[1200sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[1200sub1]
+ParameterName=COB-ID client -> server (rx)
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=$NODEID+0x600
+PDOMapping=0
+
+[1200sub2]
+ParameterName=COB-ID server -> client (tx)
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=$NODEID+0x580
+PDOMapping=0
+
+[1400]
+ParameterName=Receive PDO1 communication parameter
+ObjectType=9
+SubNumber=4
+
+[1400sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=1
+HighLimit=5
+DefaultValue=1
+PDOMapping=0
+
+[1400sub1]
+ParameterName=COB-ID used by PDO
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x200
+PDOMapping=0
+
+[1400sub2]
+ParameterName=Transmission type
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0
+HighLimit=254
+DefaultValue=254
+PDOMapping=0
+
+[1400sub5]
+ParameterName=EventTimer [8ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=2040
+DefaultValue=0
+PDOMapping=0
+
+[1401]
+ParameterName=Receive PDO2 communication parameter
+ObjectType=9
+SubNumber=4
+
+[1401sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=2
+HighLimit=5
+DefaultValue=5
+PDOMapping=0
+
+[1401sub1]
+ParameterName=COB-ID used by PDO
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x80000300
+PDOMapping=0
+
+[1401sub2]
+ParameterName=Transmission type
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=254
+HighLimit=254
+DefaultValue=254
+PDOMapping=0
+
+[1401sub5]
+ParameterName=EventTimer [8ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=2040
+DefaultValue=0
+PDOMapping=0
+
+[1600]
+ParameterName=Receive PDO1 mapping
+ObjectType=9
+SubNumber=9
+
+[1600sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1600sub1]
+ParameterName=1st object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x21020008
+PDOMapping=0
+
+[1600sub2]
+ParameterName=2nd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub3]
+ParameterName=3rd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub4]
+ParameterName=4th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub5]
+ParameterName=5th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub6]
+ParameterName=6th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub7]
+ParameterName=7th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1600sub8]
+ParameterName=8th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601]
+ParameterName=Receive PDO2 mapping
+ObjectType=9
+SubNumber=9
+
+[1601sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+DefaultValue=8
+PDOMapping=0
+
+[1601sub1]
+ParameterName=1st object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub2]
+ParameterName=2nd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub3]
+ParameterName=3rd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub4]
+ParameterName=4th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub5]
+ParameterName=5th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub6]
+ParameterName=6th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub7]
+ParameterName=7th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1601sub8]
+ParameterName=8th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1800]
+ParameterName=Transmit PDO parameter
+ObjectType=9
+SubNumber=5
+
+[1800sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[1800sub1]
+ParameterName=COB-ID used by PDO
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x40000180
+PDOMapping=0
+
+[1800sub2]
+ParameterName=Transmission type
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0xFE
+PDOMapping=0
+
+[1800sub3]
+ParameterName=Inhibit Time [8ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=2040
+DefaultValue=96
+PDOMapping=0
+
+[1800sub5]
+ParameterName=Event Timer [ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0
+HighLimit=2040
+DefaultValue=0
+PDOMapping=0
+
+[1A00]
+ParameterName=Transmit PDO mapping
+ObjectType=9
+SubNumber=9
+
+[1A00sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+DefaultValue=2
+PDOMapping=0
+
+[1A00sub1]
+ParameterName=1st object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x20050008
+PDOMapping=0
+
+[1A00sub2]
+ParameterName=2nd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x20060008
+PDOMapping=0
+
+[1A00sub3]
+ParameterName=3rd object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1A00sub4]
+ParameterName=4th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1A00sub5]
+ParameterName=5th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1A00sub6]
+ParameterName=6th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1A00sub7]
+ParameterName=7th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[1A00sub8]
+ParameterName=8th object to be mapped
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[6040]
+ParameterName=Device control word
+ObjectType=7
+DataType=0x0006
+AccessType=rww
+LowLimit=0x0000
+HighLimit=0xFFFF
+DefaultValue=0x0000
+PDOMapping=1
+
+[6041]
+ParameterName=Device status word
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+PDOMapping=1
+
+[6042]
+ParameterName=Device mode (1 = operation via CAN bus, 2 = operation via hand lever).
+ObjectType=7
+DataType=0x0002
+AccessType=rw
+LowLimit=0x01
+HighLimit=0x02
+DefaultValue=0x01
+PDOMapping=1
+
+[604E]
+ParameterName=Device error code (error code according to DSP408).
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+LowLimit=0x0000
+HighLimit=0xFFFF
+DefaultValue=0x0000
+PDOMapping=1
+
+[604F]
+ParameterName=Device local (0 = control word via CAN bus, 1 = control word local/automatic mode).
+ObjectType=7
+DataType=0x0002
+AccessType=rw
+LowLimit=0x0
+HighLimit=0x1
+DefaultValue=1
+PDOMapping=0
+
+[6057]
+ParameterName=Device vendor name (BRH = Bosch Rexroth Hydraulics)
+ObjectType=7
+DataType=0x0009
+AccessType=ro
+DefaultValue=BRH
+PDOMapping=0
+
+[605F]
+ParameterName=Device capability
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+LowLimit=0x03000000
+HighLimit=0x05000000
+PDOMapping=0
+
+[6300]
+ParameterName=Valve control set point
+ObjectType=9
+SubNumber=2
+
+[6300sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[6300sub1]
+ParameterName=Vpoc set point
+ObjectType=7
+DataType=0x0003
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[6301]
+ParameterName=Vpoc actual value
+ObjectType=9
+SubNumber=2
+
+[6301sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[6301sub1]
+ParameterName=Vpoc actual value
+ObjectType=7
+DataType=0x0003
+AccessType=ro
+LowLimit=-16384
+HighLimit=16384
+DefaultValue=0
+PDOMapping=1
+
+[6350]
+ParameterName=Vpoc control deviation
+ObjectType=9
+SubNumber=2
+
+[6350sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[6350sub1]
+ParameterName=Vpoc control deviation
+ObjectType=7
+DataType=0x0003
+AccessType=ro
+LowLimit=-16384
+HighLimit=16384
+DefaultValue=0
+PDOMapping=1
+
+[6360]
+ParameterName=Vpoc dither type
+ObjectType=7
+DataType=0x0002
+AccessType=ro
+LowLimit=3
+HighLimit=3
+DefaultValue=3
+PDOMapping=0
+
+[6361]
+ParameterName=Vpoc dither amplitude
+ObjectType=9
+SubNumber=3
+
+[6361sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[6361sub1]
+ParameterName=Dither amplitude A [mA]
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[6361sub2]
+ParameterName=Dither amplitude B [mA]
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+PDOMapping=0
+
+[6362]
+ParameterName=Vpoc dither frequency
+ObjectType=9
+SubNumber=3
+
+[6362sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[6362sub1]
+ParameterName=Dither actual frequency A [Hz]
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[6362sub2]
+ParameterName=Dither actual frequency B [Hz]
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[ManufacturerObjects]
+SupportedObjects=35
+1=0x2000
+2=0x2001
+3=0x2002
+4=0x2003
+5=0x2004
+6=0x2005
+7=0x2006
+8=0x2007
+9=0x2100
+10=0x2101
+11=0x2102
+12=0x2400
+13=0x2403
+14=0x2410
+15=0x2440
+16=0x2501
+17=0x2502
+18=0x2600
+19=0x2601
+20=0x2623
+21=0x2624
+22=0x2627
+23=0x2628
+24=0x262A
+25=0x262B
+26=0x2720
+27=0x2721
+28=0x2724
+29=0x2801
+30=0x2810
+31=0x28FE
+32=0x28FF
+33=0x2900
+34=0x2901
+35=0x2902
+
+[2000]
+ParameterName=Electronics temperature with offset 80
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2001]
+ParameterName=Electronics temperature [°C]
+ObjectType=7
+DataType=0x0002
+AccessType=ro
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2002]
+ParameterName=Supply voltage measured [142mV]
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2003]
+ParameterName=Estimated oil flow (BR-protocol) [uint8]
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2004]
+ParameterName=Pilot valve state (BR-protocol) [A = 0x40, B = 0x10, Float = 0x04, Neutral = 0x01]
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=0xA0
+HighLimit=0xF0
+PDOMapping=1
+
+[2005]
+ParameterName=Estimated oil flow standard [sint8]
+ObjectType=7
+DataType=0x0002
+AccessType=ro
+PDOMapping=1
+
+[2006]
+ParameterName=Estimated oil flow inverted [sint8]
+ObjectType=7
+DataType=0x0002
+AccessType=ro
+PDOMapping=1
+
+[2007]
+ParameterName=Spool position [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=ro
+PDOMapping=1
+
+[2100]
+ParameterName=Valve set point (BR-protocol) [uint8]
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2101]
+ParameterName=Valve section (BR-protocol) [A = 0x40, B = 0x10, Float = 0x04, Neutral = 0x01]
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=1
+
+[2102]
+ParameterName=Valve set point [sint8]
+ObjectType=7
+DataType=0x0002
+AccessType=rww
+PDOMapping=1
+
+[2400]
+ParameterName=CAN baudrate in BCD format (0x0125, 0x0250, 0x0500, 0x1000)
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+LowLimit=0x0
+HighLimit=0xFFFF
+DefaultValue=0x250
+PDOMapping=0
+
+[2403]
+ParameterName=Communication state mode (0 = manual, 1 = automatic)
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=1
+PDOMapping=0
+
+[2410]
+ParameterName=Position control diagnoses time factors
+ObjectType=8
+SubNumber=7
+
+[2410sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=6
+PDOMapping=0
+
+[2410sub1]
+ParameterName=Time factor for manual operation [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2410sub2]
+ParameterName=Time factor for retracting to neutral [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2410sub3]
+ParameterName=Time factor for extending from neutral [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2410sub4]
+ParameterName=Time factor for spool moved too short [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2410sub5]
+ParameterName=Time factor for spool moved too far [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2410sub6]
+ParameterName=Time factor for spool moved to wrong side [1/16, 0 = OFF]
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2440]
+ParameterName=Battery voltage diagnosis
+ObjectType=8
+SubNumber=6
+
+[2440sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[2440sub1]
+ParameterName=Hysteresis [mV]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2440sub2]
+ParameterName=Lower limit [mV]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2440sub3]
+ParameterName=Upper limit [mV]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2440sub4]
+ParameterName=Error presence time lower limit [ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2440sub5]
+ParameterName=Error presence time upper limit [ms]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2501]
+ParameterName=Valve type
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x09
+DefaultValue=0x04
+PDOMapping=0
+
+[2502]
+ParameterName=Neutral offset [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+PDOMapping=0
+
+[2600]
+ParameterName=Curve parameters
+ObjectType=8
+SubNumber=8
+
+[2600sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=7
+PDOMapping=0
+
+[2600sub1]
+ParameterName=Characteristic curve shape A/B (0 = linear).
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=1
+
+[2600sub2]
+ParameterName=Characteristic curve gradient for A (255 = 100%)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0xFF
+PDOMapping=1
+
+[2600sub3]
+ParameterName=Characteristic curve gradient for B (255 = 100%)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0xFF
+PDOMapping=1
+
+[2600sub4]
+ParameterName=Time ramps for A from 0% to 100% (0 = no ramp)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=1
+
+[2600sub5]
+ParameterName=Time ramps for A from 100% to 0%  (0 = no ramp)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=1
+
+[2600sub6]
+ParameterName=Time ramps for B from 0% to 100% (0 = no ramp)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=1
+
+[2600sub7]
+ParameterName=Time ramps for B from 100% to 0% (0 = no ramp)
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=1
+
+[2601]
+ParameterName=Edge rounding on ramps
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0xFF
+DefaultValue=0x00
+PDOMapping=0
+
+[2623]
+ParameterName=Calibration type (2pt/8pt)
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[2624]
+ParameterName=Swap side A/B in set point
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[2627]
+ParameterName=Closed loop position dither
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[2628]
+ParameterName=Closed loop current dither
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[262A]
+ParameterName=Position control gain scheduling
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[262B]
+ParameterName=Position control hold current adaptation
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+LowLimit=0x00
+HighLimit=0x01
+DefaultValue=0x00
+PDOMapping=0
+
+[2720]
+ParameterName=Valve characteristics side A
+ObjectType=9
+SubNumber=10
+
+[2720sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=9
+PDOMapping=0
+
+[2720sub1]
+ParameterName=Nominal flow side A [l/min]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2720sub2]
+ParameterName=Spool stroke for 0% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub3]
+ParameterName=Spool stroke for 5% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub4]
+ParameterName=Spool stroke for 10% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub5]
+ParameterName=Spool stroke for 20% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub6]
+ParameterName=Spool stroke for 40% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub7]
+ParameterName=Spool stroke for 60% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub8]
+ParameterName=Spool stroke for 80% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2720sub9]
+ParameterName=Spool stroke for 100% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=0
+HighLimit=8500
+PDOMapping=0
+
+[2721]
+ParameterName=Valve characteristics side B
+ObjectType=9
+SubNumber=10
+
+[2721sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=9
+PDOMapping=0
+
+[2721sub1]
+ParameterName=Nominal flow side B [l/min]
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2721sub2]
+ParameterName=Spool stroke for 0% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub3]
+ParameterName=Spool stroke for 5% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub4]
+ParameterName=Spool stroke for 10% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub5]
+ParameterName=Spool stroke for 20% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub6]
+ParameterName=Spool stroke for 40% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub7]
+ParameterName=Spool stroke for 60% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub8]
+ParameterName=Spool stroke for 80% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2721sub9]
+ParameterName=Spool stroke for 100% setpoint [µm]
+ObjectType=7
+DataType=0x0003
+AccessType=rw
+LowLimit=-8500
+HighLimit=0
+PDOMapping=0
+
+[2724]
+ParameterName=oil model
+ObjectType=9
+SubNumber=6
+
+[2724sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+PDOMapping=0
+
+[2724sub1]
+ParameterName=viscosity grade
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2724sub2]
+ParameterName=viscosity index
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2724sub3]
+ParameterName=model factor M
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2724sub4]
+ParameterName=model factor K
+ObjectType=7
+DataType=0x0006
+AccessType=rw
+PDOMapping=0
+
+[2724sub5]
+ParameterName=customer flags
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+PDOMapping=0
+
+[2801]
+ParameterName=CPM product information
+ObjectType=9
+SubNumber=4
+
+[2801sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=3
+PDOMapping=0
+
+[2801sub1]
+ParameterName=SAP code pilot module (last 8 digits)
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+LowLimit=0
+HighLimit=0x99999999
+PDOMapping=0
+
+[2801sub2]
+ParameterName=Product version
+ObjectType=7
+DataType=0x0009
+AccessType=ro
+PDOMapping=0
+
+[2801sub3]
+ParameterName=Software version
+ObjectType=7
+DataType=0x0009
+AccessType=ro
+PDOMapping=0
+
+[2810]
+ParameterName=Valve block information
+ObjectType=9
+SubNumber=3
+
+[2810sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[2810sub1]
+ParameterName=SAP code valve block (last 8 digits)
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+LowLimit=0x00000000
+HighLimit=0x99999999
+PDOMapping=0
+
+[2810sub2]
+ParameterName=SAP valve block change index
+ObjectType=7
+DataType=0x0009
+AccessType=ro
+PDOMapping=0
+
+[28FE]
+ParameterName=Tx mapping dummy byte
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+PDOMapping=0
+
+[28FF]
+ParameterName=Rx mapping dummy byte
+ObjectType=7
+DataType=0x0005
+AccessType=rww
+LowLimit=0x00
+HighLimit=0xFF
+PDOMapping=0
+
+[2900]
+ParameterName=Plug'n'Drive container
+ObjectType=9
+SubNumber=250
+
+[2900sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=rw
+DefaultValue=250
+PDOMapping=0
+
+[2900sub1]
+ParameterName=Software name part 1
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub2]
+ParameterName=Software name part 2
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub3]
+ParameterName=Software name part 3
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub4]
+ParameterName=Software name part 4
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub5]
+ParameterName=Software name part 5
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub6]
+ParameterName=Software name part 6
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub7]
+ParameterName=Software name part 7
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub8]
+ParameterName=Software name part 8
+ObjectType=7
+DataType=0x0009
+AccessType=rw
+PDOMapping=0
+
+[2900sub9]
+ParameterName=Version and SVN revision
+ObjectType=7
+DataType=0x0007
+AccessType=rw
+PDOMapping=0
+
+[2901]
+ParameterName=Valve control set point S15
+ObjectType=7
+DataType=0x0003
+AccessType=rww
+DefaultValue=0
+PDOMapping=1
+
+[2902]
+ParameterName=19-Digit Serial Number
+ObjectType=9
+SubNumber=4
+
+[2902sub0]
+ParameterName=Number of entries
+ObjectType=7
+DataType=0x0005
+AccessType=ro
+DefaultValue=3
+PDOMapping=0
+
+[2902sub1]
+ParameterName=Production Serial Number, Line/Machine code
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[2902sub2]
+ParameterName=Production Date
+ObjectType=7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[2902sub3]
+ParameterName=Serial number of the Day
+ObjectType=7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+

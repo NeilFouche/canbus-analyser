@@ -1,0 +1,1963 @@
+[FileInfo]
+FileName=CR2040_V020013.EDS
+FileVersion=1
+FileRevision=1
+Description=EDS for CR2040
+CreationTime=02:49PM
+CreationDate=12-14-2017
+CreatedBy=CoDeSys
+ModificationTime=10:00 AM
+ModificationDate=09-22-2022
+ModifiedBy=ifm ecomatic gmbh, VNC_pal
+EDSVersion=4.0
+
+[DeviceInfo]
+VendorName=ifm electronic gmbh
+ProductName=System R360: I/O CompactModule CR2040_V020013
+ProductNumber=2040
+RevisionNumber=0
+OrderCode=CR2040
+BaudRate_10=0
+BaudRate_20=1
+BaudRate_50=1
+BaudRate_100=1
+BaudRate_125=1
+BaudRate_250=1
+BaudRate_500=1
+BaudRate_800=1
+BaudRate_1000=1
+SimpleBootUpMaster=1
+SimpleBootUpSlave=0
+VendorNumber=0x0069666D
+DynamicChannelsSupported=0
+Granularity=0
+LSS_Supported=0
+GroupMessaging=0
+NrOfRXPDO=0
+NrOfTXPDO=10
+
+[DummyUsage]
+Dummy0001=0
+Dummy0002=0
+Dummy0003=0
+Dummy0004=0
+Dummy0005=0
+Dummy0006=0
+Dummy0007=0
+
+[Comments]
+Lines=1
+Line1=Mandatory Comment.
+
+[MandatoryObjects]
+SupportedObjects=3
+1=0x1000
+2=0x1001
+3=0x1018
+
+[1000]
+ParameterName=Device Type
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x191
+PDOMapping=0
+
+[1001]
+ParameterName=Error Register
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[OptionalObjects]
+SupportedObjects=33
+1=0x1003
+2=0x1005
+3=0x1006
+4=0x1008
+5=0x1009
+6=0x100A
+7=0x1010
+8=0x1011
+9=0x1014
+10=0x1016
+11=0x1017
+12=0x1800
+13=0x1801
+14=0x1802
+15=0x1803
+16=0x1804
+17=0x1805
+18=0x1806
+19=0x1807
+20=0x1808
+21=0x1809
+22=0x1A00
+23=0x1A01
+24=0x1A02
+25=0x1A03
+26=0x1A04
+27=0x1A05
+28=0x1A06
+29=0x1A07
+30=0x1A08
+31=0x1A09
+32=0x6000
+33=0x6404
+
+[ManufacturerObjects]
+SupportedObjects=20
+1=0x2000
+2=0x2012
+3=0x2013
+4=0x2014
+5=0x2015
+6=0x2016
+7=0x2020
+8=0x2021
+9=0x2025
+10=0x2030
+11=0x2040
+12=0x2050
+13=0x20F0
+14=0x20F1
+15=0x20F2
+16=0x20F3
+17=0x20F4
+18=0x20F5
+19=0x20F6
+20=0x20F7
+
+[1003]
+SubNumber=6
+ParameterName=Predefined error field
+ObjectType=0x8
+
+[1003sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub1]
+ParameterName=Predefined Error field
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub2]
+ParameterName=Predefined Error field
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub3]
+ParameterName=Predefined Error field
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub4]
+ParameterName=Predefined Error field
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[1003sub5]
+ParameterName=Predefined Error field
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0x0
+PDOMapping=0
+
+[1005]
+ParameterName=COBID Synch Message
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x80
+PDOMapping=0
+
+[1006]
+ParameterName=Communication cycle period
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1008]
+ParameterName=Device Name
+ObjectType=0x7
+DataType=0x0009
+AccessType=const
+DefaultValue=CR2040
+PDOMapping=0
+
+[1009]
+ParameterName=Hardware Version
+ObjectType=0x7
+DataType=0x0009
+AccessType=const
+DefaultValue=V00.00.00
+PDOMapping=0
+
+[100A]
+ParameterName=Software Version
+ObjectType=0x7
+DataType=0x0009
+AccessType=const
+DefaultValue=V02.00.13
+PDOMapping=0
+
+[1010]
+ParameterName=Store parameters
+ObjectType=0x8
+SubNumber=2
+ObjFlags=0x0
+
+[1010sub0]
+ParameterName=Largest sub-index supported
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[1010sub1]
+ParameterName=Save all parameters
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x02
+PDOMapping=0
+
+[1011]
+ParameterName=Restore default parameters
+ObjectType=0x8
+SubNumber=2
+ObjFlags=0x0
+
+[1011sub0]
+ParameterName=Largest sub-index supported
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[1011sub1]
+ParameterName=Restore all default parameters
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1014]
+ParameterName=COBId Emergency
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x80
+PDOMapping=0
+
+[1016]
+SubNumber=2
+ParameterName=Consumer heartbeat times
+ObjectType=0x8
+
+[1016sub0]
+ParameterName=Nums consumer heartbeat time
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[1016sub1]
+ParameterName=Consumer heartbeat time
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=0x00
+PDOMapping=0
+
+[1017]
+ParameterName=Producer heartbeat time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1018]
+SubNumber=5
+ParameterName=Device information
+ObjectType=0x9
+
+[1018sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[1018sub1]
+ParameterName=Vendor ID
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=6907501
+PDOMapping=0
+
+[1018sub2]
+ParameterName=Product Code
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=2040
+PDOMapping=0
+
+[1018sub3]
+ParameterName=Revision Number
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1018sub4]
+ParameterName=Serial Number
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=0
+
+[1800]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1800sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1800sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x180
+PDOMapping=0
+
+[1800sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1800sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1800sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1800sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1801]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1801sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1801sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x280
+PDOMapping=0
+
+[1801sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1801sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1801sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1801sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1802]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1802sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1802sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x380
+PDOMapping=0
+
+[1802sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1802sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1802sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1802sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1803]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1803sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1803sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x480
+PDOMapping=0
+
+[1803sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1803sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1803sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1803sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1804]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1804sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1804sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x181
+PDOMapping=0
+
+[1804sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1804sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1804sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1804sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1805]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1805sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1805sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x281
+PDOMapping=0
+
+[1805sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1805sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1805sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1805sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1806]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1806sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1806sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x381
+PDOMapping=0
+
+[1806sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1806sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1806sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1806sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1807]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1807sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1807sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x481
+PDOMapping=0
+
+[1807sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1807sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1807sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1807sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1808]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1808sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1808sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x182
+PDOMapping=0
+
+[1808sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1808sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1808sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1808sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1809]
+SubNumber=6
+ParameterName=Transmit PDO Communication Parameter
+ObjectType=0x9
+
+[1809sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=5
+PDOMapping=0
+
+[1809sub1]
+ParameterName=COBID used by PDO
+ObjectType=0x7
+DataType=0x0007
+AccessType=rw
+DefaultValue=$NODEID+0x282
+PDOMapping=0
+
+[1809sub2]
+ParameterName=transmission type
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[1809sub3]
+ParameterName=inhibit time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1809sub4]
+ParameterName=reserved
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1809sub5]
+ParameterName=event time
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[1A00]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=8
+
+[1A00sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=7
+PDOMapping=0
+
+[1A00sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000108
+PDOMapping=0
+
+[1A00sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x60000208
+PDOMapping=0
+
+[1A00sub3]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20200108
+PDOMapping=0
+
+[1A00sub4]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20200208
+PDOMapping=0
+
+[1A00sub5]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20210108
+PDOMapping=0
+
+[1A00sub6]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20210208
+PDOMapping=0
+
+[1A00sub7]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20250108
+PDOMapping=0
+
+[1A01]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=5
+
+[1A01sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=4
+PDOMapping=0
+
+[1A01sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040110
+PDOMapping=0
+
+[1A01sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040210
+PDOMapping=0
+
+[1A01sub3]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040310
+PDOMapping=0
+
+[1A01sub4]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040410
+PDOMapping=0
+
+[1A02]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=5
+
+[1A02sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=4
+PDOMapping=0
+
+[1A02sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040510
+PDOMapping=0
+
+[1A02sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040610
+PDOMapping=0
+
+[1A02sub3]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040710
+PDOMapping=0
+
+[1A02sub4]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x64040810
+PDOMapping=0
+
+[1A03]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=5
+
+[1A03sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=4
+PDOMapping=0
+
+[1A03sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20300110
+PDOMapping=0
+
+[1A03sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20300210
+PDOMapping=0
+
+[1A03sub3]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20300310
+PDOMapping=0
+
+[1A03sub4]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20300410
+PDOMapping=0
+
+[1A04]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=3
+
+[1A04sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=2
+PDOMapping=0
+
+[1A04sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20120120
+PDOMapping=0
+
+[1A04sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20120220
+PDOMapping=0
+
+[1A05]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=3
+
+[1A05sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=2
+PDOMapping=0
+
+[1A05sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20120320
+PDOMapping=0
+
+[1A05sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20120420
+PDOMapping=0
+
+[1A06]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=5
+
+[1A06sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=4
+PDOMapping=0
+
+[1A06sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20140110
+PDOMapping=0
+
+[1A06sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20140210
+PDOMapping=0
+
+[1A06sub3]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20140310
+PDOMapping=0
+
+[1A06sub4]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20140410
+PDOMapping=0
+
+[1A07]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=3
+
+[1A07sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=2
+PDOMapping=0
+
+[1A07sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20150120
+PDOMapping=0
+
+[1A07sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20150220
+PDOMapping=0
+
+[1A08]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=3
+
+[1A08sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=2
+PDOMapping=0
+
+[1A08sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20150320
+PDOMapping=0
+
+[1A08sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20150420
+PDOMapping=0
+
+[1A09]
+ParameterName=Transmit PDO mapping
+ObjectType=0x8
+SubNumber=3
+
+[1A09sub0]
+ParameterName=Number of mapped objects in PDO
+ObjectType=0x7
+DataType=0x0005
+AccessType=const
+DefaultValue=2
+PDOMapping=0
+
+[1A09sub1]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20400110
+PDOMapping=0
+
+[1A09sub2]
+ParameterName=PDO mapping
+ObjectType=0x7
+DataType=0x0007
+AccessType=const
+DefaultValue=0x20500010
+PDOMapping=0
+
+[2000]
+ParameterName=IO Configuration
+ObjectType=0x8
+SubNumber=17
+
+[2000sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=16
+PDOMapping=0
+
+[2000sub1]
+ParameterName=IO Configuration IN 00
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub2]
+ParameterName=IO Configuration IN 01
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub3]
+ParameterName=IO Configuration IN 02
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub4]
+ParameterName=IO Configuration IN 03
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub5]
+ParameterName=IO Configuration IN 04
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub6]
+ParameterName=IO Configuration IN 05
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub7]
+ParameterName=IO Configuration IN 06
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub8]
+ParameterName=IO Configuration IN 07
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub9]
+ParameterName=IO Configuration IN 08
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000subA]
+ParameterName=IO Configuration IN 09
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[2000subB]
+ParameterName=IO Configuration IN 10
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000subC]
+ParameterName=IO Configuration IN 11
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[2000subD]
+ParameterName=IO Configuration IN 12
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000subE]
+ParameterName=IO Configuration IN 13
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[2000subF]
+ParameterName=IO Configuration IN 14
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=10
+PDOMapping=0
+
+[2000sub10]
+ParameterName=IO Configuration IN 15
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[2012]
+ParameterName=Period Inputs
+ObjectType=0x8
+SubNumber=5
+
+[2012sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2012sub1]
+ParameterName=Period Inputs IN 09
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2012sub2]
+ParameterName=Period Inputs IN 11
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2012sub3]
+ParameterName=Period Inputs IN 13
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2012sub4]
+ParameterName=Period Inputs IN 15
+ObjectType=0x7
+DataType=0x0007
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2013]
+ParameterName=Period count average
+ObjectType=0x8
+SubNumber=5
+
+[2013sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2013sub1]
+ParameterName=Period count average IN 09
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=4
+PDOMapping=0
+
+[2013sub2]
+ParameterName=Period count average IN 11
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=4
+PDOMapping=0
+
+[2013sub3]
+ParameterName=Period count average IN 13
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=4
+PDOMapping=0
+
+[2013sub4]
+ParameterName=Period count average IN 15
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=4
+PDOMapping=0
+
+[2014]
+ParameterName=Ratio
+ObjectType=0x8
+SubNumber=5
+
+[2014sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2014sub1]
+ParameterName=Ratio IN 09
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2014sub2]
+ParameterName=Ratio IN 11
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2014sub3]
+ParameterName=Ratio IN 13
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2014sub4]
+ParameterName=Ratio IN 15
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2015]
+ParameterName=Frequency
+ObjectType=0x8
+SubNumber=5
+
+[2015sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2015sub1]
+ParameterName=Frequency IN 09
+ObjectType=0x7
+DataType=0x0008
+AccessType=ro
+DefaultValue=0.0
+PDOMapping=1
+
+[2015sub2]
+ParameterName=Frequency IN 11
+ObjectType=0x7
+DataType=0x0008
+AccessType=ro
+DefaultValue=0.0
+PDOMapping=1
+
+[2015sub3]
+ParameterName=Frequency IN 13
+ObjectType=0x7
+DataType=0x0008
+AccessType=ro
+DefaultValue=0.0
+PDOMapping=1
+
+[2015sub4]
+ParameterName=Frequency IN 15
+ObjectType=0x7
+DataType=0x0008
+AccessType=ro
+DefaultValue=0.0
+PDOMapping=1
+
+[2016]
+ParameterName=Frequency timebase
+ObjectType=0x8
+SubNumber=5
+
+[2016sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2016sub1]
+ParameterName=Frequency timebase IN 09
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=50
+PDOMapping=0
+
+[2016sub2]
+ParameterName=Frequency timebase IN 11
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=50
+PDOMapping=0
+
+[2016sub3]
+ParameterName=Frequency timebase IN 13
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=50
+PDOMapping=0
+
+[2016sub4]
+ParameterName=Frequency timebase IN 15
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=50
+PDOMapping=0
+
+[2020]
+ParameterName=BrakeShort Inputs
+ObjectType=0x8
+SubNumber=3
+
+[2020sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[2020sub1]
+ParameterName=BrakeShort Inputs IN 0 - IN 7
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2020sub2]
+ParameterName=BrakeShort Inputs IN 8/IN 10/IN 12/IN 14
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2021]
+ParameterName=BrakeLoss Inputs
+ObjectType=0x8
+SubNumber=3
+
+[2021sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[2021sub1]
+ParameterName=BrakeLoss Inputs IN 0 - IN 7
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2021sub2]
+ParameterName=BrakeLoss Inputs IN 8/IN 10/IN 12/IN 14
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2025]
+ParameterName=OverCurrent Inputs
+ObjectType=0x8
+SubNumber=2
+
+[2025sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[2025sub1]
+ParameterName=OverCurrent Inputs IN 0 - IN 7
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2030]
+ParameterName=Resistance Input
+ObjectType=0x8
+SubNumber=5
+
+[2030sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=4
+PDOMapping=0
+
+[2030sub1]
+ParameterName=Resistance Input IN 8
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2030sub2]
+ParameterName=Resistance Input IN 10
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2030sub3]
+ParameterName=Resistance Input IN 12
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2030sub4]
+ParameterName=Resistance Input IN 14
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2040]
+ParameterName=System voltage
+ObjectType=0x8
+SubNumber=2
+
+[2040sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=1
+PDOMapping=0
+
+[2040sub1]
+ParameterName=VBBS System voltage
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[2050]
+ParameterName=Temperature
+ObjectType=0x7
+DataType=0x0003
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[20F0]
+ParameterName=Node id switch a
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=125
+PDOMapping=0
+
+[20F1]
+ParameterName=Node id switch b
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=125
+PDOMapping=0
+
+[20F2]
+ParameterName=Bit rate switch a
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=3
+PDOMapping=0
+
+[20F3]
+ParameterName=Bit rate switch b
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=3
+PDOMapping=0
+
+[20F4]
+ParameterName=Autostart
+ObjectType=0x7
+DataType=0x0006
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[20F5]
+ParameterName=Lock edit parameters
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[20F6]
+ParameterName=CANopen interface a
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[20F7]
+ParameterName=CANopen interface b
+ObjectType=0x7
+DataType=0x0005
+AccessType=rw
+DefaultValue=1
+PDOMapping=0
+
+[6000]
+ParameterName=Binary Inputs
+ObjectType=0x8
+SubNumber=3
+
+[6000sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=2
+PDOMapping=0
+
+[6000sub1]
+ParameterName=Binary Inputs IN 0 - IN 7
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6000sub2]
+ParameterName=Binary Inputs IN 8 - IN 15
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404]
+ParameterName=Analog Input
+ObjectType=0x8
+SubNumber=9
+
+[6404sub0]
+ParameterName=Number of entries
+ObjectType=0x7
+DataType=0x0005
+AccessType=ro
+DefaultValue=8
+PDOMapping=0
+
+[6404sub1]
+ParameterName=Analog Input IN 0
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub2]
+ParameterName=Analog Input IN 1
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub3]
+ParameterName=Analog Input IN 2
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub4]
+ParameterName=Analog Input IN 3
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub5]
+ParameterName=Analog Input IN 4
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub6]
+ParameterName=Analog Input IN 5
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub7]
+ParameterName=Analog Input IN 6
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
+[6404sub8]
+ParameterName=Analog Input IN 7
+ObjectType=0x7
+DataType=0x0006
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
