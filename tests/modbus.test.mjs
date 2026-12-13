@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { readCodesys } from "../src/model/codesys.ts";
 import * as modbus from "../src/model/modbus.ts";
 import * as model from "../src/model/network.ts";
+import * as exchange from "../src/model/exchange.ts";
 import { layoutOf } from "../src/model/program.ts";
 import { search } from "../src/model/search.ts";
 
@@ -123,15 +124,87 @@ test("registers past the end are flagged", () => {
 
 test("importing again keeps ids, names and registers", () => {
   const [first] = modbus.addProgram(imported(), program(LAPTOP), "code.xml").networks;
-  const again = imported([{ ...first, name: "Laptop link" }]);
+  const again = imported([{ ...first, name: "Laptop link", servers: first.servers.map((server) => ({ ...server, pollMs: 20, cycleMs: 20, sampleMs: 5, batchSize: 16 })) }]);
   assert.equal(again.length, 1);
   assert.equal(again[0].name, "Laptop link");
-  assert.deepEqual(again[0].servers, first.servers);
+  assert.deepEqual(again[0].servers, [{ ...first.servers[0], pollMs: 20, cycleMs: 20, sampleMs: 5, batchSize: 16 }]);
 });
 
 test("requests follow the limits of Modbus", () => {
   const needed = (table, size) => modbus.requestsNeeded({ table, size });
   assert.deepEqual([needed("input", 125), needed("input", 126), needed("holding", 123), needed("holding", 124)], [1, 2, 1, 2]);
+});
+
+test("a table that takes more than one request is flagged", () => {
+  const problem = (table, size) => {
+    const area = { id: "a", table, start: 0, size, variable: "", layout: null, registers: [] };
+    return modbus.findModbusProblems({ servers: [{ areas: [area] }] }).get("a");
+  };
+  assert.equal(problem("input", 125), undefined);
+  assert.equal(problem("input", 126), "One request can read 125 registers, so 126 take 2.");
+  assert.equal(problem("holding", 123), undefined);
+  assert.equal(problem("holding", 124), "One request can write 123 registers, so 124 take 2.");
+});
+
+const mapped = (size, ...registers) => ({
+  id: "a", table: "input", start: 0, size, variable: "", layout: null,
+  registers: registers.map(([name, word, words]) => ({ id: name, name, type: "", description: "", statedWord: null, startByte: word * 2, bytes: words * 2, bits: [] })),
+});
+const blocks = (row) => row.blocks.map(({ register, from, to, continued, continues, level, levels }) => [register.name, from, to, continued, continues, level, levels]);
+
+test("the register map cuts values at the end of a row", () => {
+  const rows = modbus.mapRows(mapped(20, ["A", 8, 4], ["B", 12, 1]), 10);
+  assert.deepEqual(rows.map(blocks), [
+    [["A", 16, 20, false, true, 0, 1]],
+    [["A", 0, 4, true, false, 0, 1], ["B", 4, 6, false, false, 0, 1]],
+  ]);
+});
+
+test("the register map puts overlapping values above each other", () => {
+  const [row] = modbus.mapRows(mapped(10, ["A", 0, 2], ["B", 1, 1], ["C", 5, 1]), 10);
+  assert.deepEqual(blocks(row), [["A", 0, 4, false, false, 0, 2], ["B", 2, 4, false, false, 1, 2], ["C", 10, 12, false, false, 0, 1]]);
+});
+
+test("the register map takes empty rows together, and goes on past the end", () => {
+  const places = (area) => modbus.mapRows(area, 10).map((row) => (row.kind === "gap" ? [row.from, row.to] : row.word));
+  assert.deepEqual(places(mapped(65, ["A", 0, 1], ["B", 30, 1])), [0, 10, 20, 30, [40, 64]]);
+  assert.deepEqual(places(mapped(5, ["A", 12, 1])), [0, 10]);
+});
+
+test("spare and unused registers are counted apart", () => {
+  assert.deepEqual(modbus.registerUse(mapped(10, ["A", 0, 2], ["Spare", 2, 3], ["Past", 9, 4])), { data: 3, spare: 3, free: 4 });
+  const spare = (name) => modbus.isSpare({ name });
+  assert.deepEqual(["Spare", "Head._reserved2", "Unused", "SpareParts", "Compare"].map(spare), [true, true, true, false, false]);
+});
+
+test("a value waits for the PLC task and then for the poll", () => {
+  const worst = (pollMs, cycleMs) => {
+    const paths = exchange.eventsBetween(0, 10000, pollMs).map((poll) => exchange.valuePath({ pollMs, cycleMs, batch: null }, poll)).filter(Boolean);
+    return Math.max(...paths.map(({ changedMs, readMs }) => readMs - changedMs));
+  };
+  assert.deepEqual(exchange.valuePath({ pollMs: 20, cycleMs: 20, batch: null }, 40), { changedMs: 0, writtenMs: 20, readMs: 40 });
+  for (const [poll, cycle] of [[20, 20], [50, 20], [5, 20], [30, 20], [1000, 10]]) {
+    assert.equal(worst(poll, cycle), modbus.dataAge({ pollMs: poll, cycleMs: cycle }));
+  }
+  // Polled again before the PLC wrote anything.
+  assert.equal(exchange.valuePath({ pollMs: 5, cycleMs: 20, batch: null }, 30), null);
+});
+
+test("samples in batches are older, and are lost when polled too slowly", () => {
+  const timing = (pollMs) => ({ pollMs, cycleMs: 20, batch: { sampleMs: 5, size: 16 } });
+  const [first, second] = exchange.simulateBatches(timing(20), 2);
+  assert.deepEqual(first, { number: 1, firstMs: 0, lastMs: 75, writtenMs: 80, readMs: 100 });
+  assert.deepEqual(second, { number: 2, firstMs: 80, lastMs: 155, writtenMs: 160, readMs: 180 });
+  assert.deepEqual(exchange.sampleAge(timing(20)), { oldestMs: 100, newestMs: 25 });
+  assert.deepEqual([20, 40, 60, 80, 100].map((poll) => exchange.fallsBehind(timing(poll))), [false, false, false, false, true]);
+  assert.equal(exchange.sampleAge(timing(100)), null);
+});
+
+test("version 9 projects get empty batch settings", () => {
+  const [network] = imported();
+  const servers = network.servers.map(({ sampleMs, batchSize, ...server }) => server);
+  const [read] = model.readProject({ version: 9, networks: [{ ...network, servers }] });
+  assert.deepEqual([read.servers[0].sampleMs, read.servers[0].batchSize], [null, null]);
 });
 
 test("Modbus networks are saved, found, searched and removed beside CAN networks", () => {

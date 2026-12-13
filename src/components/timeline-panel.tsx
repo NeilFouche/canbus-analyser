@@ -1,5 +1,6 @@
 import { CircleHelp, TriangleAlert } from "lucide-react";
 import { memo, useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { usePlayback } from "../hooks/use-playback";
 import { useWidth } from "../hooks/use-width";
 import type { AnalysedMessage, Analysis } from "../model/analysis";
 import { formatHex, type Network } from "../model/network";
@@ -12,8 +13,6 @@ import { formatLoad } from "./messages-panel";
 export const SPANS_MS = [5, 10, 20, 50, 100];
 /** Time between the marks on the ms scale, per width. Chosen to land on a 5 ms SYNC cycle. */
 const TICK_MS: Record<number, number> = { 5: 1, 10: 1, 20: 5, 50: 5, 100: 10 };
-/** Seconds a frame takes to travel through the visible stretch. */
-const TRAVEL_S = 10;
 /** Closest the pointer must be to a frame, in pixels. */
 const REACH = 8;
 /** Narrowest frame that can hold its ID, in pixels. */
@@ -61,22 +60,10 @@ export function TimelinePanel({ network, analysis, selectedId, onSelect, spanMs,
   const fromMs = Math.min(startMs, latestStart);
   const toMs = fromMs + spanMs;
 
-  useEffect(() => {
-    if (!playing) return;
-    setActive(null);
-    let previous = performance.now();
-    let request = requestAnimationFrame(function advance(now) {
-      const movedMs = ((now - previous) / 1000 / TRAVEL_S) * spanMs;
-      previous = now;
-      // Starts over at the end.
-      setStartMs((current) => (current + movedMs > latestStart ? 0 : current + movedMs));
-      request = requestAnimationFrame(advance);
-    });
-    return () => cancelAnimationFrame(request);
-  }, [playing, spanMs, latestStart]);
+  usePlayback(playing, spanMs, latestStart, setStartMs);
 
   // A tooltip would stay behind when the content moves or changes.
-  useEffect(() => setActive(null), [timeline, spanMs]);
+  useEffect(() => setActive(null), [timeline, spanMs, playing]);
 
   if (!analysis || !timeline || analysis.messages.length === 0) return null;
   const lanes = analysis.messages.filter((message) => message.missing === null);

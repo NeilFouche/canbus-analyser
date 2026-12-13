@@ -114,6 +114,23 @@ function ServerProperties({ item: { network, server }, onChange }: OnChange & { 
         hint="Of the task that reads and writes these registers in the program."
         onCommit={(cycleMs) => onChange({ ...server, cycleMs })}
       />
+      <OptionalNumberField
+        label="Samples taken every"
+        unit="ms"
+        value={server.sampleMs}
+        min={1}
+        max={3600000}
+        hint="Only for samples that the program collects and sends in batches."
+        onCommit={(sampleMs) => onChange({ ...server, sampleMs })}
+      />
+      <OptionalNumberField
+        label="Samples per batch"
+        value={server.batchSize}
+        min={1}
+        max={1000}
+        hint="The next batch is sent after the client has confirmed this one."
+        onCommit={(batchSize) => onChange({ ...server, batchSize })}
+      />
     </div>
   );
 }

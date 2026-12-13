@@ -32,6 +32,9 @@ export type ModbusServer = {
   pollMs: number | null;
   /** Cycle of the PLC task that uses the registers. null when not entered. */
   cycleMs: number | null;
+  /** How often the PLC takes a sample, and how many it sends together. null when it doesn't send batches. */
+  sampleMs: number | null;
+  batchSize: number | null;
   areas: RegisterArea[];
 };
 
@@ -148,18 +151,18 @@ export const referenceNumber = (area: RegisterArea, register: Register) =>
 export const isOutside = (area: RegisterArea, register: Register) => lastWord(register) >= area.size;
 export const isMisplaced = (register: Register) => register.statedWord !== null && register.statedWord !== firstWord(register);
 
+/** The most registers one request can transfer, in the direction the table is meant for. */
+export const requestLimit = ({ table }: Pick<RegisterArea, "table">) => TABLES[table].writeLimit ?? TABLES[table].readLimit;
+
 /** Requests needed to transfer the whole area. */
-export function requestsNeeded({ table, size }: RegisterArea): number {
-  const { readLimit, writeLimit } = TABLES[table];
-  return Math.ceil(size / (writeLimit ?? readLimit));
-}
+export const requestsNeeded = (area: RegisterArea) => Math.ceil(area.size / requestLimit(area));
 
 /**
- * How old a value can be when the other side gets it, in ms. Worst case, it is
- * written right after the other side has looked: the client reads up to one poll
- * after the PLC wrote, with a value the PLC read at the start of that cycle.
- * The other way round it is the same sum. Transfer takes well under 1 ms, and is
- * left out.
+ * The longest time from a value changing to the other side having it, in ms.
+ * Worst case, it changes right after the PLC task looked, so it waits a cycle to
+ * be written, and the client has just polled by then, so it waits a poll to be
+ * read. The other way round it is the same sum. Transfer takes well under 1 ms,
+ * and is left out. Samples sent in batches take longer, see exchange.ts.
  */
 export const dataAge = ({ pollMs, cycleMs }: ModbusServer): number | null =>
   pollMs === null || cycleMs === null ? null : pollMs + cycleMs;
@@ -167,16 +170,22 @@ export const dataAge = ({ pollMs, cycleMs }: ModbusServer): number | null =>
 /** Fills in what a network saved by an earlier build lacks. */
 export const completeModbus = (network: ModbusNetwork): ModbusNetwork => ({
   ...network,
-  servers: network.servers.map((server) => ({ ...server, pollMs: server.pollMs ?? null, cycleMs: server.cycleMs ?? null })),
+  servers: network.servers.map((server) => ({ ...server, pollMs: server.pollMs ?? null, cycleMs: server.cycleMs ?? null, sampleMs: server.sampleMs ?? null, batchSize: server.batchSize ?? null })),
 });
 
 /** Problems to flag, by the id of the area or register. */
 export function findModbusProblems(network: ModbusNetwork): Map<string, string> {
   const problems = new Map<string, string>();
   for (const area of network.servers.flatMap((server) => server.areas)) {
+    const found: string[] = [];
     if (area.layout && area.layout.words !== area.size) {
-      problems.set(area.id, `${area.layout.typeName} takes ${area.layout.words} registers, but there are ${area.size} here.`);
+      found.push(`${area.layout.typeName} takes ${area.layout.words} registers, but there are ${area.size} here.`);
     }
+    if (requestsNeeded(area) > 1) {
+      const verb = TABLES[area.table].writeLimit === null ? "read" : "write";
+      found.push(`One request can ${verb} ${requestLimit(area)} registers, so ${area.size} take ${requestsNeeded(area)}.`);
+    }
+    if (found.length > 0) problems.set(area.id, found.join(" "));
     for (const register of area.registers) {
       if (isOutside(area, register)) {
         problems.set(register.id, `Past the last register, ${area.start + area.size - 1}.`);
@@ -194,6 +203,91 @@ export function findModbusProblems(network: ModbusNetwork): Map<string, string> 
   return problems;
 }
 
+// --- Register map --------------------------------------------------------
+
+/** Kept free on purpose, going by the name. */
+export const isSpare = ({ name }: Register) => /(^|\.)_?(spare|reserved?|unused|dummy)\d*$/i.test(name);
+
+/** How many registers of the table have a value, are spare, or have nothing assigned. */
+export function registerUse(area: RegisterArea): { data: number; spare: number; free: number } {
+  const use: ("data" | "spare" | undefined)[] = Array(area.size).fill(undefined);
+  for (const register of area.registers) {
+    for (let word = firstWord(register); word <= lastWord(register) && word < area.size; word++) {
+      if (use[word] !== "data") use[word] = isSpare(register) ? "spare" : "data";
+    }
+  }
+  const count = (kind: "data" | "spare" | undefined) => use.filter((item) => item === kind).length;
+  return { data: count("data"), spare: count("spare"), free: count(undefined) };
+}
+
+/** A register, or the part of it that fits on one row. Positions are in bytes from the start of the row. */
+export type MapBlock = {
+  register: Register;
+  from: number;
+  to: number;
+  /** The register started on an earlier row, or goes on in the next one. */
+  continued: boolean;
+  continues: boolean;
+  /** Registers that overlap are drawn above each other, in this many levels. */
+  level: number;
+  levels: number;
+};
+
+export type MapRow =
+  | { kind: "row"; word: number; blocks: MapBlock[] }
+  /** Rows without anything in them, taken together. */
+  | { kind: "gap"; from: number; to: number };
+
+/** Longest run of empty rows that is still drawn. */
+const MAX_EMPTY_ROWS = 2;
+
+/** The table cut into rows of `perRow` registers. Goes on past its end when there are values there. */
+export function mapRows(area: RegisterArea, perRow: number): MapRow[] {
+  // The lowest level that is still free at that address. Without overlap that is always the first.
+  const ends: number[] = [];
+  const placed = sortedRegisters(area).map((register) => {
+    let level = ends.findIndex((end) => end <= register.startByte);
+    if (level < 0) level = ends.length;
+    ends[level] = register.startByte + register.bytes;
+    return { register, level };
+  });
+
+  const words = Math.max(area.size, ...area.registers.map((register) => lastWord(register) + 1));
+  const rowBytes = perRow * 2;
+  const rows = Array.from({ length: Math.ceil(words / perRow) }, (_, index) => ({ kind: "row" as const, word: index * perRow, blocks: [] as MapBlock[] }));
+  for (const { register, level } of placed) {
+    const end = register.startByte + register.bytes;
+    for (let row = Math.floor(register.startByte / rowBytes); row * rowBytes < end; row++) {
+      const start = row * rowBytes;
+      const from = Math.max(register.startByte - start, 0);
+      const to = Math.min(end - start, rowBytes);
+      rows[row].blocks.push({ register, from, to, continued: register.startByte < start, continues: end > start + rowBytes, level, levels: 1 });
+    }
+  }
+  for (const { blocks } of rows) {
+    const levels = Math.max(1, ...blocks.map(({ level }) => level + 1));
+    for (const block of blocks) {
+      const alone = blocks.every((other) => other === block || other.to <= block.from || other.from >= block.to);
+      if (alone) block.level = 0;
+      else block.levels = levels;
+    }
+  }
+
+  const result: MapRow[] = [];
+  for (let index = 0; index < rows.length; ) {
+    let next = index;
+    while (next < rows.length && rows[next].blocks.length === 0) next++;
+    if (next - index > MAX_EMPTY_ROWS) {
+      result.push({ kind: "gap", from: rows[index].word, to: Math.min(next * perRow, words) - 1 });
+      index = next;
+    } else {
+      result.push(rows[index]);
+      index++;
+    }
+  }
+  return result;
+}
+
 // --- Adding by hand ------------------------------------------------------
 
 export function createModbusNetwork(existing: AnyNetwork[]): ModbusNetwork {
@@ -204,7 +298,7 @@ export function createModbusNetwork(existing: AnyNetwork[]): ModbusNetwork {
 }
 
 /** 502 is the port reserved for Modbus TCP. */
-export const createServer = (): ModbusServer => ({ id: crypto.randomUUID(), name: "Modbus TCP slave", port: 502, objectId: null, pollMs: null, cycleMs: null, areas: [] });
+export const createServer = (): ModbusServer => ({ id: crypto.randomUUID(), name: "Modbus TCP slave", port: 502, objectId: null, pollMs: null, cycleMs: null, sampleMs: null, batchSize: null, areas: [] });
 
 /** null when the server already has this table. */
 export function createArea(server: ModbusServer, table: RegisterTable): RegisterArea | null {
@@ -335,6 +429,8 @@ export function addCodesysModbus(
         name: before?.name ?? server.name,
         pollMs: before?.pollMs ?? null,
         cycleMs: before?.cycleMs ?? null,
+        sampleMs: before?.sampleMs ?? null,
+        batchSize: before?.batchSize ?? null,
         areas: areas.map((area) => {
           const old = before?.areas.find((item) => item.table === area.table);
           // The registers come from the program, which is a separate export. Keep them while they still apply.

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP16 Patch 7" creationDateTime="2026-12-13T22:46:05.4106186" />
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP16 Patch 7" creationDateTime="2026-12-13T22:53:50.5819601" />
   <contentHeader name="ifm_ecomatDisplay_64bit_12Inch_3zu1" version="2.3.0.0" modificationDateTime="2026-12-13T12:13:20.0214747" organization="ifm electronic" author="ifm electronic">
     <Comment>Project template for 12" Wide(3:1) ifm ecomat display64bit  device</Comment>
     <coordinateInfo>
@@ -409,7 +409,7 @@
             <variable name="Spare">
               <type>
                 <array>
-                  <dimension lower="124" upper="126" />
+                  <dimension lower="124" upper="124" />
                   <baseType>
                     <WORD />
                   </baseType>
@@ -3112,6 +3112,156 @@ For info on this topic:
    Runs in VISU_TASK, so the edges coincide with redraws. </xhtml>
         </documentation>
       </dataType>
+      <dataType name="CanBusValveIn">
+        <baseType>
+          <struct>
+            <variable name="EnableBlock">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, Enables the PID block</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Direction">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, False = Fwd and True = Rev</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FlowControlActual">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">uu, Indicates the actual user unit feedback</xhtml>
+              </documentation>
+            </variable>
+            <variable name="FlowControlSetPoint">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">uu, Sets the user units at which the valve must control</xhtml>
+              </documentation>
+            </variable>
+            <variable name="KpGain">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">uu, Sets the proporionality coefficient, unity gain of the P-part</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TnGain">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ms, Sets the reset time reciprocal, unity gain of the I-part</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TvGain">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">ms, Sets the derivative action time, unity gain of the D-part</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ManualOutput">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">uu, Sets the manual output value when manual mode is TRUE</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Manual">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, Enables manual output value</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PidResolution">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bits, Sets the resolution of the PID controller min, max and output</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4ec366ad-084a-4a8f-967f-bc214be2c3fa</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+V01.00.01 || 	This structure will contain the input data required for the CANbus
+		control valve.
+		Please ensure to increment the revision number whenever a change is made.
+				
+</xhtml>
+        </documentation>
+      </dataType>
+      <dataType name="CanBusValveOut">
+        <baseType>
+          <struct>
+            <variable name="ValveOutput">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">uu, Indicates the required output required from PID</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LimitsActive">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, Indicates that the output has exceeded the min, max limits</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Overflow">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, Indicates an overflow </xhtml>
+              </documentation>
+            </variable>
+            <variable name="Operational">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Bool, Indicates the block is operational</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>89e32381-34a1-416a-a722-f90a71aac0c0</ObjectId>
+          </data>
+        </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">
+V01.00.01 || 	This structure will contain the output data required for the CANbus
+		control valve.
+		Please ensure to increment the revision number whenever a change is made.
+				
+</xhtml>
+        </documentation>
+      </dataType>
       <dataType name="CanFrame">
         <baseType>
           <struct>
@@ -3167,6 +3317,143 @@ For info on this topic:
         <documentation>
           <xhtml xmlns="http://www.w3.org/1999/xhtml"> One transmitted raw CAN frame. </xhtml>
         </documentation>
+      </dataType>
+      <dataType name="CrawlerSteeringInput">
+        <baseType>
+          <struct>
+            <variable name="IN_C_Track_Red_Master">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="IN_C_Track_Green_Master">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="ErrorGainAngle">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="ErrorGainSpeed">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="TowbarMidpoint">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="IN_D_Towbar">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="IN_A_TowBar_Close">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="IN_Radar_Red_F">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="IN_Radar_Red_K">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="IN_Radar_Green_F">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="IN_Radar_Green_K">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="IN_Enable_Radars">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Manual">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Invert">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Stick_A">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Stick_B">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Stick_G">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Stick_H">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Crawler_Selected">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Dual_Tracks">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="IN_Enable">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>d2317fe6-4ebd-4f1e-b5f9-a950b4dad195</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="CrawlerSteeringOutput">
+        <baseType>
+          <struct>
+            <variable name="OUT_C_Track_Red">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="OUT_C_Track_Green">
+              <type>
+                <INT />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>12946879-78a6-4465-86f4-b719bbba53ac</ObjectId>
+          </data>
+        </addData>
       </dataType>
       <dataType name="CurrentRange_1">
         <baseType>
@@ -10017,6 +10304,10 @@ END_IF</xhtml>
         <Object Name="LaptopLink" ObjectId="f77498e7-cc09-4682-8c02-c0b44e3bb4dd" />
         <Object Name="LinkVersion" ObjectId="3e79d2f8-9f8e-44d5-8733-e8953b18cf73" />
         <Folder Name="STRUCTs">
+          <Object Name="CanBusValveIn" ObjectId="4ec366ad-084a-4a8f-967f-bc214be2c3fa" />
+          <Object Name="CanBusValveOut" ObjectId="89e32381-34a1-416a-a722-f90a71aac0c0" />
+          <Object Name="CrawlerSteeringInput" ObjectId="d2317fe6-4ebd-4f1e-b5f9-a950b4dad195" />
+          <Object Name="CrawlerSteeringOutput" ObjectId="12946879-78a6-4465-86f4-b719bbba53ac" />
           <Folder Name="PicksTest">
             <Object Name="TestSetup" ObjectId="f4735980-d155-4994-962e-5fcc26e0ea80" />
             <Object Name="ToolModel" ObjectId="67a70f1b-6b86-48d5-8c6f-0685b894f988" />

@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP16 Patch 7" creationDateTime="2026-12-13T22:42:02.6442755" />
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP16 Patch 7" creationDateTime="2026-12-13T22:52:15.2696525" />
   <contentHeader name="ifm_ecomatDisplay_64bit_12Inch_3zu1" version="2.3.0.0" modificationDateTime="2026-12-13T12:13:20.0214747" organization="ifm electronic" author="ifm electronic">
     <Comment>Project template for 12" Wide(3:1) ifm ecomat display64bit  device</Comment>
     <coordinateInfo>
@@ -358,7 +358,7 @@
                                     </Parameter>
                                     <Parameter ParameterId="4" type="localTypes:AssemblySizeRangeType" IndexInDevDesc="2">
                                       <Attributes />
-                                      <Value name="_x0034_" visiblename="OutputAssemblySize" desc="Configure the size of the Ioscanner register">127</Value>
+                                      <Value name="_x0034_" visiblename="OutputAssemblySize" desc="Configure the size of the Ioscanner register">125</Value>
                                       <Name>OutputAssemblySize</Name>
                                       <Description>Configure the size of the Ioscanner register</Description>
                                     </Parameter>
@@ -1220,7 +1220,7 @@
                                       <Name>Holding Registers</Name>
                                       <Mapping>Application.Inbound.Modbus.LaptopRaw</Mapping>
                                     </Parameter>
-                                    <Parameter ParameterId="2000" type="std:ARRAY[0..126] OF WORD">
+                                    <Parameter ParameterId="2000" type="std:ARRAY[0..124] OF WORD">
                                       <Attributes channel="output" />
                                       <Value name="_x0032_000_0_0_0" visiblename="Input Registers[0]">
                                         <Element name="_x0032_000_0_0_0_0" visiblename="Bit0">FALSE</Element>
@@ -3471,42 +3471,6 @@
                                         <Element name="_x0032_000_124_0_0_13" visiblename="Bit13">FALSE</Element>
                                         <Element name="_x0032_000_124_0_0_14" visiblename="Bit14">FALSE</Element>
                                         <Element name="_x0032_000_124_0_0_15" visiblename="Bit15">FALSE</Element>
-                                      </Value>
-                                      <Value name="_x0032_000_125_0_0" visiblename="Input Registers[125]">
-                                        <Element name="_x0032_000_125_0_0_0" visiblename="Bit0">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_1" visiblename="Bit1">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_2" visiblename="Bit2">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_3" visiblename="Bit3">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_4" visiblename="Bit4">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_5" visiblename="Bit5">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_6" visiblename="Bit6">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_7" visiblename="Bit7">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_8" visiblename="Bit8">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_9" visiblename="Bit9">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_10" visiblename="Bit10">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_11" visiblename="Bit11">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_12" visiblename="Bit12">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_13" visiblename="Bit13">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_14" visiblename="Bit14">FALSE</Element>
-                                        <Element name="_x0032_000_125_0_0_15" visiblename="Bit15">FALSE</Element>
-                                      </Value>
-                                      <Value name="_x0032_000_126_0_0" visiblename="Input Registers[126]">
-                                        <Element name="_x0032_000_126_0_0_0" visiblename="Bit0">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_1" visiblename="Bit1">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_2" visiblename="Bit2">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_3" visiblename="Bit3">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_4" visiblename="Bit4">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_5" visiblename="Bit5">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_6" visiblename="Bit6">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_7" visiblename="Bit7">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_8" visiblename="Bit8">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_9" visiblename="Bit9">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_10" visiblename="Bit10">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_11" visiblename="Bit11">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_12" visiblename="Bit12">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_13" visiblename="Bit13">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_14" visiblename="Bit14">FALSE</Element>
-                                        <Element name="_x0032_000_126_0_0_15" visiblename="Bit15">FALSE</Element>
                                       </Value>
                                       <Name>Input Registers</Name>
                                       <Mapping>Application.Outbound.Modbus.LaptopRaw</Mapping>

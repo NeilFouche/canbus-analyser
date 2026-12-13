@@ -6,8 +6,10 @@ import type { ProtocolKey } from "../config/ribbon";
 import { BusLoad } from "./bus-load";
 import { FrequencyPanel } from "./frequency-panel";
 import { MessagesPanel } from "./messages-panel";
+import { ModbusTimelinePanel } from "./modbus-timeline-panel";
 import { PanelFrame } from "./panel-frame";
 import { IdMapPanel } from "./id-map-panel";
+import { RegisterMapPanel } from "./register-map-panel";
 import { RegistersPanel } from "./registers-panel";
 import { Tabs } from "./tabs";
 import { TimelinePanel } from "./timeline-panel";
@@ -21,12 +23,20 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "frequency", label: "Frequency" },
 ];
 
-const MODBUS_TABS = [{ key: "registers", label: "Registers" }];
+export type ModbusTabKey = "registers" | "map" | "timeline";
+
+const MODBUS_TABS: { key: ModbusTabKey; label: string }[] = [
+  { key: "registers", label: "Registers" },
+  { key: "map", label: "Register map" },
+  { key: "timeline", label: "Timeline" },
+];
 
 type Props = {
   protocol: ProtocolKey;
   tab: TabKey;
   onTab: (tab: TabKey) => void;
+  modbusTab: ModbusTabKey;
+  onModbusTab: (tab: ModbusTabKey) => void;
   network: Network | ModbusNetwork | null;
   analysis: Analysis | null;
   selectedId: string | null;
@@ -40,7 +50,7 @@ type Props = {
 
 /** The middle of the window: everything about the selected network, in tabs. */
 export function MainPanel(props: Props) {
-  const { protocol, tab, onTab, network: shown, analysis, selectedId, onSelect, timeline, maximized, onToggleMaximized } = props;
+  const { protocol, tab, onTab, modbusTab, onModbusTab, network: shown, analysis, selectedId, onSelect, timeline, maximized, onToggleMaximized } = props;
   const MaximizeIcon = maximized ? Minimize2 : Maximize2;
   const maximizeLabel = maximized ? "Restore panels" : "Maximize";
   const modbus = shown && isModbus(shown) ? shown : null;
@@ -48,7 +58,7 @@ export function MainPanel(props: Props) {
   const title = (
     <>
       {protocol === "modbus" ? (
-        <Tabs label="View" items={MODBUS_TABS} active="registers" onChange={() => {}} />
+        <Tabs label="View" items={MODBUS_TABS} active={modbusTab} onChange={onModbusTab} />
       ) : (
         <Tabs label="View" items={TABS} active={tab} onChange={onTab} />
       )}
@@ -60,8 +70,10 @@ export function MainPanel(props: Props) {
   );
   if (modbus) {
     return (
-      <PanelFrame title={title} bodyKey={modbus.id}>
-        <RegistersPanel network={modbus} {...{ selectedId, onSelect }} />
+      <PanelFrame title={title} bodyKey={`${modbus.id} ${modbusTab}`}>
+        {modbusTab === "registers" && <RegistersPanel network={modbus} {...{ selectedId, onSelect }} />}
+        {modbusTab === "map" && <RegisterMapPanel network={modbus} {...{ selectedId, onSelect }} />}
+        {modbusTab === "timeline" && <ModbusTimelinePanel network={modbus} {...{ selectedId, onSelect }} {...timeline} />}
       </PanelFrame>
     );
   }

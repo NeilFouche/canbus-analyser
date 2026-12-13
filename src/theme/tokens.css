@@ -17,6 +17,10 @@
   /* The accent, with enough contrast for thin marks in charts */
   --color-data: light-dark(#0b7fb0, #2a9fd0);
 
+  /* Two tints of it, for blocks with text in them */
+  --color-block: light-dark(#d3eaf5, #1b4255);
+  --color-block-alternate: light-dark(#b3daec, #27586f);
+
   /* The selected message in the charts: the hue of the CAN logo
      (#05734e), but lighter, because the logo itself is as dark as the blue. */
   --color-highlight: light-dark(#0abf81, #2ee0a0);

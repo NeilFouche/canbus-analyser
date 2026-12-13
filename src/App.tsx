@@ -3,12 +3,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { ContentsPanel } from "./components/contents-panel";
 import { Explorer } from "./components/explorer";
-import { MainPanel, type TabKey } from "./components/main-panel";
+import { MainPanel, type ModbusTabKey, type TabKey } from "./components/main-panel";
 import { MenuBar } from "./components/menu-bar";
 import { ModbusProperties } from "./components/modbus-properties";
 import { PropertiesPanel } from "./components/properties-panel";
 import { Ribbon } from "./components/ribbon";
 import { SidePanel } from "./components/side-panel";
+import { MODBUS_SPANS_MS } from "./components/modbus-timeline-panel";
 import { SPANS_MS } from "./components/timeline-panel";
 import { getRibbonSections, type Blocked, type MenuKey, type ProtocolKey } from "./config/ribbon";
 import { useProject } from "./hooks/use-project";
@@ -19,6 +20,7 @@ import { pickFiles } from "./libs/pick-file";
 import { analyse } from "./model/analysis";
 import { addCodesysNetwork, addCodesysNode, readCodesys, type CodesysExport } from "./model/codesys";
 import { applyEds, decodeEds, parseEds, type EdsDevice } from "./model/eds";
+import { timingOf } from "./model/exchange";
 import * as modbusModel from "./model/modbus";
 import { addCodesysModbus, addProgram, isModbus, locateModbus } from "./model/modbus";
 import * as model from "./model/network";
@@ -29,7 +31,10 @@ const NO_NETWORK = "Add or select a network first";
 export default function App() {
   const [menu, setMenu] = useState<MenuKey>("home");
   const [tab, setTab] = useState<TabKey>("messages");
+  const [modbusTab, setModbusTab] = useState<ModbusTabKey>("registers");
   const [spanMs, setSpanMs] = useState(20);
+  // Polls are much further apart than CAN frames.
+  const [modbusSpanMs, setModbusSpanMs] = useState(200);
   const [playing, setPlaying] = useState(false);
   const [theme, setTheme] = useTheme();
   const sides = useSidePanels();
@@ -292,7 +297,15 @@ export default function App() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [undo, redo, sides.left.collapsed]);
 
-  const zoomTo = (index: number) => (index in SPANS_MS ? () => setSpanMs(SPANS_MS[index]) : null);
+  const timelineShown = protocol === "modbus"
+    ? modbusTab === "timeline" && modbus !== null && modbus.network.servers.some((item) => timingOf(item) !== null)
+    : tab === "timeline" && analysis !== null && analysis.messages.length > 0;
+  /** One step closer or further away, or null at the limit. */
+  function zoomTo(step: number) {
+    const [spans, current, set] = modbus ? [MODBUS_SPANS_MS, modbusSpanMs, setModbusSpanMs] as const : [SPANS_MS, spanMs, setSpanMs] as const;
+    const next = spans[spans.indexOf(current) + step];
+    return next === undefined ? null : () => set(next);
+  }
 
   const sections = getRibbonSections(menu, {
     theme,
@@ -331,11 +344,11 @@ export default function App() {
     canUndo: project.canUndo,
     redo,
     canRedo: project.canRedo,
-    timeline: tab !== "timeline" || !analysis?.messages.length ? null : {
+    timeline: !timelineShown ? null : {
       playing,
       setPlaying,
-      zoomIn: zoomTo(SPANS_MS.indexOf(spanMs) - 1),
-      zoomOut: zoomTo(SPANS_MS.indexOf(spanMs) + 1),
+      zoomIn: zoomTo(-1),
+      zoomOut: zoomTo(1),
     },
   });
 
@@ -365,8 +378,10 @@ export default function App() {
               {...{ protocol, tab, analysis, selectedId }}
               network={modbus?.network ?? network}
               onTab={setTab}
+              modbusTab={modbusTab}
+              onModbusTab={setModbusTab}
               onSelect={project.select}
-              timeline={{ spanMs, playing }}
+              timeline={{ spanMs: modbus ? modbusSpanMs : spanMs, playing }}
               maximized={sides.maximized}
               onToggleMaximized={sides.toggleMaximized}
             />

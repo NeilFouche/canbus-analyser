@@ -558,14 +558,14 @@ export const sortedObjects = (station: Station) =>
 
 // --- Saved projects ------------------------------------------------------
 
-export const PROJECT_VERSION = 9;
+export const PROJECT_VERSION = 10;
 
 /**
  * Older projects. Version 1 had nodes directly on the network. Version 2 had
  * no node type, EDS details or COB-ID base. Version 3 had no short device name.
  * Version 4 had no CODESYS origin for nodes, and version 5 none for networks.
  * Version 6 had no entered period for PDOs, and version 7 no contents.
- * Version 8 had CAN networks only.
+ * Version 8 had CAN networks only, and version 9 no batches for Modbus.
  */
 type OldNetwork = Omit<Network, "managers"> & { managers?: Manager[]; nodes?: CanNode[] };
 
@@ -597,7 +597,7 @@ function completeNode(node: CanNode): CanNode {
  */
 export function readProject(saved: { version?: unknown; networks?: unknown } | null): AnyNetwork[] | null {
   if (!saved || !Array.isArray(saved.networks)) return null;
-  if (![1, 2, 3, 4, 5, 6, 7, 8, PROJECT_VERSION].includes(saved.version as number)) return null;
+  if (![1, 2, 3, 4, 5, 6, 7, 8, 9, PROJECT_VERSION].includes(saved.version as number)) return null;
 
   return (saved.networks as (OldNetwork | ModbusNetwork)[]).map((item) => {
     if (isModbus(item)) return completeModbus(item);
